@@ -4,51 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAHABAT GEROTUPEDS - SMP Negeri 4 Kota Binjai</title>
-    <meta name="application-name" content="SAHABAT GEROTUPEDS">
-    <meta name="apple-mobile-web-app-title" content="GEROTUPEDS">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#1e3a8a">
     <link rel="icon" type="image/jpeg" href="logo.png.jpeg">
-    <link rel="apple-touch-icon" href="logo.png.jpeg">
-
     <style>
+        html { scroll-behavior: smooth; }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            font-family: 'Segoe UI', sans-serif;
+            background: #dbeafe;
             margin: 0;
             padding: 20px 14px;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
             color: #1e293b;
         }
-        .container {
-            max-width: 480px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        /* Halaman Depan (Kartu Poster & 6 Tombol) */
+        .container { max-width: 480px; width: 100%; }
         .card {
-            background-color: #ffffff;
+            background: #ffffff;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             text-align: center;
-            border: 2px solid #ffffff;
+            margin-bottom: 18px;
         }
-        .banner-poster {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-bottom: 3px solid #1e3a8a;
-        }
-        .content {
-            padding: 0 20px 26px 20px;
-            position: relative;
-        }
+        .banner-poster { width: 100%; display: block; border-bottom: 3px solid #1e3a8a; }
+        .content { padding: 0 20px 25px 20px; }
         .logo-img {
             width: 95px;
             height: 95px;
@@ -56,18 +35,15 @@
             border-radius: 50%;
             margin: -48px auto 10px;
             display: block;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             background: white;
             border: 3px solid white;
-            position: relative;
-            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
-        h1 { font-size: 21px; color: #1e3a8a; margin: 0 0 4px 0; }
-        .kepanjangan { font-size: 11.5px; font-weight: 600; color: #15803d; margin: 0 0 18px 0; line-height: 1.4; }
+        h1 { font-size: 21px; color: #1e3a8a; margin: 0 0 4px; }
+        .kepanjangan { font-size: 11.5px; font-weight: 600; color: #15803d; margin: 0 0 18px; }
         .menu-btn {
             display: block;
-            width: 100%;
-            background-color: #1d4ed8;
+            background: #1d4ed8;
             color: white;
             text-decoration: none;
             padding: 13px;
@@ -75,167 +51,109 @@
             border-radius: 10px;
             font-weight: 600;
             font-size: 14px;
-            border: none;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
-        .menu-btn:hover { background-color: #1e40af; transform: translateY(-2px); }
-        .btn-secondary { background-color: #0284c7; }
-        .btn-wa { background-color: #16a34a; }
-        .footer-home { margin-top: 20px; font-size: 11px; color: #475569; font-weight: 600; }
-
-        /* Halaman Detail (Sesuai PDF) */
-        .detail-view { display: none; }
-        .top-nav {
-            background: #1e3a8a;
-            color: white;
-            padding: 12px 16px;
-            border-radius: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-        }
-        .back-btn {
-            background: #facc15;
-            color: #1e3a8a;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 12.5px;
-            cursor: pointer;
-        }
+        .btn-secondary { background: #0284c7; }
+        .btn-wa { background: #16a34a; }
         .hero-box {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
             color: white;
-            padding: 24px 18px;
-            border-radius: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(30,58,138,0.2);
-        }
-        .pill-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
-        .hero-box h2 { margin: 0 0 6px; font-size: 20px; }
-        .hero-box p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; margin: 0 0 14px; }
-        .pilar-card {
-            background: rgba(255,255,255,0.12);
-            padding: 12px;
-            border-radius: 12px;
-            margin-top: 10px;
-            text-align: left;
-        }
-        .pilar-card h4 { margin: 0 0 3px; font-size: 13.5px; color: #fde047; }
-        .pilar-card p { margin: 0; font-size: 12px; color: #f8fafc; }
-
-        .section-box {
-            background: white;
-            padding: 20px 16px;
-            border-radius: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-        }
-        .section-label { font-size: 11px; font-weight: 700; color: #0284c7; text-transform: uppercase; letter-spacing: 0.5px; }
-        .section-title { font-size: 18px; color: #0f172a; margin: 4px 0 12px; }
-        .service-item {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 12px;
-            text-align: left;
-        }
-        .service-item h4 { margin: 0 0 5px; font-size: 15px; color: #1e3a8a; }
-        .service-item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
-        .action-link {
-            display: inline-block;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #1d4ed8;
-            text-decoration: none;
-        }
-        .sambutan-box {
-            background: #f8fafc;
-            border-left: 4px solid #1e3a8a;
-            padding: 14px;
-            border-radius: 12px;
-            text-align: left;
-        }
-        .sambutan-box h4 { margin: 0 0 6px; font-size: 14.5px; color: #1e3a8a; }
-        .sambutan-box p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #334155; }
-        .dark-footer {
-            background: #0f172a;
-            color: #cbd5e1;
             padding: 22px 18px;
             border-radius: 18px;
-            text-align: left;
-            font-size: 12px;
-            line-height: 1.6;
+            margin-bottom: 16px;
         }
-        .dark-footer h3 { color: white; margin: 0 0 6px; font-size: 16px; }
+        .hero-box h2 { margin: 0 0 8px; font-size: 19px; }
+        .hero-box p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; margin: 0 0 12px; }
+        .pilar { background: rgba(255,255,255,0.12); padding: 12px; border-radius: 12px; margin-top: 8px; text-align: left; }
+        .pilar h4 { margin: 0 0 3px; font-size: 13.5px; color: #fde047; }
+        .pilar p { margin: 0; font-size: 12px; color: #fff; }
+        .box { background: white; padding: 20px 16px; border-radius: 18px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+        .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: left; }
+        .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
+        .item p { margin: 0 0 8px; font-size: 12.5px; color: #475569; }
+        .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
+        .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
+        .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
     </style>
 </head>
 <body>
+<div class="container" id="atas">
 
-<div class="container">
-
-    <!-- TAMPILAN 1: HALAMAN DEPAN (POSTER + 6 TOMBOL UTAMA) -->
-    <div id="home-view" class="card">
-        <img src="bg.jpg.jpeg" alt="Poster SMP Negeri 4 Binjai" class="banner-poster">
+    <!-- POSTER & 6 TOMBOL UTAMA -->
+    <div class="card">
+        <img src="bg.jpg.jpeg" class="banner-poster">
         <div class="content">
-            <img src="logo.png.jpeg" alt="Logo SAHABAT GEROTUPEDS" class="logo-img">
+            <img src="logo.png.jpeg" class="logo-img">
             <h1>SAHABAT GEROTUPEDS</h1>
             <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
-            <button onclick="bukaHalaman('beranda')" class="menu-btn">🏠 Beranda & Panduan Kemitraan</button>
-            <button onclick="bukaHalaman('panduan')" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</button>
-            <button onclick="bukaHalaman('akademik')" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</button>
-            <button onclick="bukaHalaman('aspirasi')" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi & Laporan</button>
-            <button onclick="bukaHalaman('galeri')" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</button>
-            <button onclick="bukaHalaman('kontak')" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</button>
-
-            <div class="footer-home">
-                Jl. Bejomuna Kancil Mas No. 66, Timbang Langkat, Binjai 20732
-            </div>
+            <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
+            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
+            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
+            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi & Laporan</a>
+            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
+            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
-    <!-- TAMPILAN 2: HALAMAN ISI LENGKAP (SESUAI PDF BAPAKMU) -->
-    <div id="detail-view" class="detail-view">
-        <div class="top-nav">
-            <span style="font-weight:700; font-size:13px;">SAHABAT - GEROTUPEDS</span>
-            <button onclick="kembaliHome()" class="back-btn">⬅ Menu Utama</button>
+    <!-- BERANDA & SINERGI 3 PILAR -->
+    <div class="hero-box" id="beranda">
+        <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
+        <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
+        <div class="pilar"><h4>💬 Komunikasi Dua Arah</h4><p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p></div>
+        <div class="pilar"><h4>📈 Pemantauan Kehadiran & Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
+        <div class="pilar"><h4>🤝 Gerakan Orang Tua Peduli</h4><p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p></div>
+        <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
+    </div>
+
+    <!-- SAMBUTAN KEPALA SEKOLAH -->
+    <div class="box">
+        <h3 style="margin:0 0 8px; color:#1e3a8a; font-size:16px;">Sambutan Kepala Sekolah</h3>
+        <p style="font-size:12.5px; line-height:1.5; margin:0; color:#334155;"><i>"Keberhasilan Pendidikan Berawal dari Hangatnya Kemitraan Rumah dan Sekolah"</i> — Melalui microsite SAHABAT GEROTUPEDS, SMP Negeri 4 Kota Binjai berkomitmen menghadirkan jembatan komunikasi yang terbuka, cepat, dan ramah bagi seluruh orang tua/wali murid.</p>
+    </div>
+
+    <!-- LAYANAN UTAMA -->
+    <div class="box">
+        <div class="item" id="panduan">
+            <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
+            <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <!-- Bagian Beranda & Pilar -->
-        <div id="sec-beranda" class="hero-box">
-            <div class="pill-badge">🏫 Program Kemitraan Resmi SMP Negeri 4 Kota Binjai</div>
-            <h2>SAHABAT - GEROTUPEDS</h2>
-            <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik di SMP Negeri 4 Kota Binjai secara transparan dan humanis.</p>
-            
-            <div class="pilar-card">
-                <h4>💬 Komunikasi Dua Arah</h4>
-                <p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p>
-            </div>
-            <div class="pilar-card">
-                <h4>📈 Pemantauan Kehadiran & Belajar</h4>
-                <p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p>
-            </div>
-            <div class="pilar-card">
-                <h4>🤝 Gerakan Orang Tua Peduli</h4>
-                <p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p>
-            </div>
+        <div class="item" id="akademik">
+            <h4>📅 Informasi Akademik & Agenda Sekolah</h4>
+            <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <!-- Sambutan Kepala Sekolah -->
-        <div class="section-box">
-            <div class="sambutan-box">
-                <div class="section-label">Sambutan Kepala Sekolah</div>
-                <h4>"Keberhasilan Pendidikan Berawal dari Hangatnya Kemitraan Rumah dan Sekolah"</h4>
+        <div class="item" id="aspirasi">
+            <h4>🗣️ Ruang Aspirasi, Konsultasi & Laporan</h4>
+            <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
+        </div>
+
+        <div class="item" id="galeri">
+            <h4>📸 Galeri Praktik Baik dan Dokumentasi</h4>
+            <p>Rekam jejak capaian prestasi akademik, non-akademik, ekstrakurikuler, dan pembiasaan karakter siswa SMPN 4 Binjai.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
+        </div>
+    </div>
+
+    <!-- KONTAK & FOOTER -->
+    <div class="footer-box" id="kontak">
+        <h3>SAHABAT - GEROTUPEDS</h3>
+        <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
+        <div>📍 Jl. Bejomuna Kancil Mas No. 66, Timbang Langkat, Binjai 20732</div>
+        <div>✉️ info@smpn4binjai.sch.id</div>
+        <div>🕒 Senin – Sabtu, 07.30 – 14.00 WIB</div>
+        <div style="margin-top:12px;">
+            <a href="https://wa.me" style="display:inline-block; background:#16a34a; color:white; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:700;">💬 Hubungi WhatsApp Layanan</a>
+            <a href="#atas" class="top-link" style="margin-left:6px;">⬆ Ke Atas</a>
+        </div>
+        <div style="margin-top:14px; padding-top:10px; border-top:1px solid #334155; font-size:11px; color:#94a3b8;">
+            © 2026 SAHABAT - GEROTUPEDS | SMP Negeri 4 Kota Binjai
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
