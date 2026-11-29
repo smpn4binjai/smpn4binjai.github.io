@@ -109,22 +109,50 @@
             color: #ffffff;
             text-decoration: none;
             padding: 13px;
-            margin: 10px 0;
+            margin: 11px 0;
             border-radius: 10px;
             font-weight: 700;
             font-size: 14px;
             border: none;
             width: 100%;
             cursor: pointer;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
         }
         .btn-secondary { background-color: #0284c7; color: #ffffff; }
         .btn-wa { background-color: #16a34a; color: #ffffff; }
 
-        /* TOMBOL PENCARI LAMAN PENDAMPINGAN BELAJAR DI RUMAH: HIJAU MUDA */
+        /* TOMBOL PENCARI LAMAN PENDAMPINGAN BELAJAR DI RUMAH: HIJAU MUDA + TEKS PUTIH */
         .nav-panduan-hijau-muda {
             background-color: #22c55e !important;
-            color: #052e16 !important;
+            color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        /* BORDER PUTIH BER-AURA LEMBUT (TIDAK NORAK) */
+        .aura-putih-lembut {
+            border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+            animation: auraPutihHalus 3.2s ease-in-out infinite;
+        }
+        @keyframes auraPutihHalus {
+            0%, 100% {
+                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(255, 255, 255, 0.28);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.36), 0 6px 18px rgba(255, 255, 255, 0.45);
+            }
+        }
+
+        /* KHUSUS PUSAT BANTUAN: BORDER ORANYE BER-AURA LEMBUT */
+        .aura-oranye-lembut {
+            border: 1.5px solid rgba(251, 146, 60, 0.92) !important;
+            animation: auraOranyeHalus 3.2s ease-in-out infinite;
+        }
+        @keyframes auraOranyeHalus {
+            0%, 100% {
+                box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.28), 0 4px 12px rgba(249, 115, 22, 0.32);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.42), 0 6px 18px rgba(249, 115, 22, 0.48);
+            }
         }
 
         .hero-box {
@@ -235,7 +263,7 @@
         .btn-biru-tua { background: #1e3a8a; }
         .btn-hijau-muda {
             background-color: #22c55e;
-            color: #052e16;
+            color: #ffffff;
         }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
@@ -363,12 +391,12 @@
             <h1>SAHABAT GEROTUPEDS</h1>
             <div class="kepanjangan">Satu Aplikasi Hadirkan Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
-            <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn nav-panduan-hijau-muda">📚 Panduan Pendampingan Belajar di Rumah</a>
-            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
-            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
-            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
+            <a href="#beranda" class="menu-btn aura-putih-lembut">🏠 Beranda &amp; Panduan Kemitraan</a>
+            <a href="#panduan" class="menu-btn nav-panduan-hijau-muda aura-putih-lembut">📚 Panduan Pendampingan Belajar di Rumah</a>
+            <a href="#akademik" class="menu-btn btn-secondary aura-putih-lembut">📅 Informasi Akademik &amp; Agenda Sekolah</a>
+            <a href="#aspirasi" class="menu-btn aura-putih-lembut">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
+            <a href="#galeri" class="menu-btn btn-secondary aura-putih-lembut">📸 Galeri Praktik Baik dan Dokumentasi</a>
+            <a href="#kontak" class="menu-btn btn-wa aura-oranye-lembut">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
