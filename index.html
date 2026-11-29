@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Resmi SMP Negeri 4 Binjai</title>
+    <title>GEROTUPEDS - SMP Negeri 4 Binjai</title>
+    <meta name="application-name" content="GEROTUPEDS">
+    <meta name="apple-mobile-web-app-title" content="GEROTUPEDS">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -23,22 +31,26 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.08);
             text-align: center;
         }
-        .logo {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            background-color: #1e3a8a;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin: 0 auto 15px;
-            font-size: 13px;
-            padding: 5px;
+        .logo-img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            display: block;
         }
-        h1 { font-size: 20px; color: #1e3a8a; margin-bottom: 5px; }
-        p { font-size: 14px; color: #555; margin-bottom: 25px; }
+        h1 { 
+            font-size: 24px; 
+            color: #1e3a8a; 
+            margin: 0 0 4px 0; 
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0284c7;
+            margin: 0 0 10px 0;
+        }
+        p { font-size: 13px; color: #555; margin-bottom: 25px; }
         .menu-btn {
             display: block;
             background-color: #1d4ed8;
@@ -61,9 +73,11 @@
 <body>
 
     <div class="card">
-        <div class="logo">SMPN 4 BINJAI</div>
-        <h1>SMP NEGERI 4 BINJAI</h1>
-        <p>Portal Informasi Resmi Siswa, Guru & Orang Tua</p>
+        <img src="logo.png" alt="Logo SMPN 4 Binjai" class="logo-img">
+        
+        <h1>GEROTUPEDS</h1>
+        <div class="subtitle">SMP NEGERI 4 BINJAI</div>
+        <p>Portal Informasi & Layanan Digital Siswa, Guru & Orang Tua</p>
 
         <a href="#" class="menu-btn">📢 Pengumuman & Kalender Akademik</a>
         <a href="#" class="menu-btn btn-secondary">📚 Portal Belajar & Jadwal Ujian</a>
@@ -72,7 +86,7 @@
         <a href="https://wa.me" class="menu-btn btn-wa">💬 Hubungi Tata Usaha (WhatsApp)</a>
 
         <div class="footer">
-            SMP Negeri 4 Binjai • Kota Binjai, Sumatera Utara
+            GEROTUPEDS • SMP Negeri 4 Binjai, Sumatera Utara
         </div>
     </div>
 
