@@ -128,25 +128,23 @@
             animation: mengambang 3s ease-in-out infinite;
         }
 
-        .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: left; }
-        .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
-        .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
-        .action-btn {
-            display: inline-block;
-            background: #1d4ed8;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
+        .item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            text-align: left;
             cursor: pointer;
-            margin-right: 6px;
-            margin-bottom: 4px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
-        .action-btn.green { background: #16a34a; }
-        .action-btn.purple { background: #4f46e5; }
-        .action-btn.rose { background: #e11d48; }
+        .item:hover {
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+            transform: translateY(-1px);
+        }
+        .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
+        .item p { margin: 0 0 8px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+        .hint-klik { display: inline-block; font-size: 11.5px; font-weight: 700; color: #1d4ed8; margin-bottom: 4px; }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
@@ -157,7 +155,7 @@
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.65);
-            z-index: 999;
+            z-index: 9999;
             padding: 18px;
             overflow-y: auto;
             align-items: center;
@@ -168,4 +166,312 @@
             background: #ffffff;
             width: 100%;
             max-width: 430px;
-            border-radius
+            border-radius: 22px;
+            padding: 22px 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            position: relative;
+            text-align: left;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+        .close-btn {
+            background: #f1f5f9;
+            color: #334155;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .info-banner {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .saku-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 13px 14px;
+            margin-bottom: 10px;
+            background: #ffffff;
+        }
+        .saku-card.highlight {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+        .saku-card h5 {
+            margin: 0 0 4px;
+            font-size: 13.5px;
+            color: #0f172a;
+        }
+        .saku-card p {
+            margin: 0;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.45;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #0f172a;
+            background: #fff;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        textarea { min-height: 85px; resize: vertical; }
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .submit-rose { background: #e11d48; }
+        .submit-purple { background: #4f46e5; }
+        .submit-navy { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+<div class="container" id="atas">
+
+    <!-- POSTER & 6 TOMBOL UTAMA -->
+    <div class="card">
+        <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
+        <div class="content">
+            <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
+            <h1>SAHABAT GEROTUPEDS</h1>
+            <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
+
+            <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
+            <button type="button" class="menu-btn btn-secondary" onclick="bukaModal('modalSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
+            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
+            <button type="button" class="menu-btn" onclick="bukaModal('modalIzin')">🗣️ Ruang Aspirasi, Konsultasi & Laporan</button>
+            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
+            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
+        </div>
+    </div>
+
+    <!-- BERANDA & SINERGI 3 PILAR -->
+    <div class="hero-box" id="beranda">
+        <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
+        <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
+        <div class="pilar"><h4>💬 Komunikasi Dua Arah</h4><p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p></div>
+        <div class="pilar"><h4>📈 Pemantauan Kehadiran & Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
+        <div class="pilar"><h4>🤝 Gerakan Orang Tua Peduli</h4><p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p></div>
+        <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
+    </div>
+
+    <!-- KEPALA SEKOLAH (DENGAN ANIMASI FOTO) -->
+    <div class="sambutan-bg-box">
+        <div class="sambutan-bg-layer">
+            <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
+            <div class="sambutan-bg-overlay"></div>
+        </div>
+        <div class="sambutan-content">
+            <img src="kepsek.jpg.jpeg" class="foto-kepsek-anim" alt="Kepala SMP Negeri 4 Kota Binjai">
+            <h3 style="margin:0 0 10px; color:#fde047; font-size:15.5px;">Kepala SMP Negeri 4 Kota Binjai</h3>
+            <p style="font-size:12.5px; line-height:1.6; margin:0; color:#f1f5f9;"><i>"Keberhasilan Pendidikan Berawal dari Hangatnya Kemitraan Rumah dan Sekolah"</i> — Melalui layanan digital <b>SAHABAT GEROTUPEDS</b>, SMP Negeri 4 Kota Binjai berkomitmen menghadirkan jembatan komunikasi yang terbuka, cepat, dan ramah bagi seluruh orang tua/wali murid.</p>
+        </div>
+    </div>
+
+    <!-- LAYANAN UTAMA -->
+    <div class="box">
+        <div class="item" id="panduan" onclick="bukaModal('modalSaku')">
+            <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
+            <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
+            <span class="hint-klik">👉 Klik kartu ini untuk membuka Buku Saku</span><br>
+            <a href="#atas" class="top-link" onclick="event.stopPropagation()">⬆ Kembali ke Atas</a>
+        </div>
+
+        <div class="item" id="akademik">
+            <h4>📅 Informasi Akademik & Agenda Sekolah</h4>
+            <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
+        </div>
+
+        <div class="item" id="aspirasi" onclick="bukaModal('modalIzin')">
+            <h4>🗣️ Ruang Aspirasi, Konsultasi & Laporan</h4>
+            <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
+            <span class="hint-klik">👉 Klik kartu ini untuk mengisi Form Izin / BK / Aspirasi</span><br>
+            <a href="#atas" class="top-link" onclick="event.stopPropagation()">⬆ Kembali ke Atas</a>
+        </div>
+
+        <div class="item" id="galeri">
+            <h4>📸 Galeri Praktik Baik dan Dokumentasi</h4>
+            <p>Rekam jejak capaian prestasi akademik, non-akademik, ekstrakurikuler, dan pembiasaan karakter siswa SMPN 4 Binjai.</p>
+            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
+        </div>
+    </div>
+
+    <!-- KONTAK & FOOTER -->
+    <div class="footer-box" id="kontak">
+        <h3>SAHABAT - GEROTUPEDS</h3>
+        <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
+        <div>📍 Jl. Bejomuna Kancil Mas No. 66, Timbang Langkat, Binjai 20732</div>
+        <div>✉️ info@smpn4binjai.sch.id</div>
+        <div>🕒 Senin – Sabtu, 07.30 – 14.00 WIB</div>
+        <div style="margin-top:12px;">
+            <a href="https://wa.me/6281200000000" target="_blank" style="display:inline-block; background:#16a34a; color:white; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:700;">💬 Hubungi WhatsApp Layanan</a>
+            <a href="#atas" class="top-link" style="margin-left:6px;">⬆ Ke Atas</a>
+        </div>
+        <div style="margin-top:12px; font-size:11px; color:#94a3b8;">Versi Interaktif v2 • Siap GitHub Pages</div>
+    </div>
+</div>
+
+<!-- MODAL 1: BUKU SAKU ORANG TUA PEDULI SEKOLAH -->
+<div class="modal-backdrop" id="modalSaku" onclick="tutupLuarModal(event, 'modalSaku')">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Buku Saku Orang Tua Peduli Sekolah</h3>
+            <button type="button" class="close-btn" onclick="tutupModal('modalSaku')">&times;</button>
+        </div>
+
+        <div class="saku-card highlight">
+            <h5>1. Jam Masuk & Kedisiplinan</h5>
+            <p>Siswa hadir di sekolah paling lambat pukul 07.25 WIB dengan seragam rapi sesuai ketentuan hari.</p>
+        </div>
+        <div class="saku-card">
+            <h5>2. Pendampingan Belajar di Rumah</h5>
+            <p>Luangkan waktu 15–30 menit setiap malam untuk menanyakan pengalaman belajar anak di sekolah.</p>
+        </div>
+        <div class="saku-card">
+            <h5>3. Sekolah Ramah Anak & Anti-Perundungan</h5>
+            <p>Segera komunikasikan dengan Wali Kelas atau Guru BK jika menemukan perubahan perilaku pada anak.</p>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: LAPOR KEHADIRAN & IZIN SISWA -->
+<div class="modal-backdrop" id="modalIzin" onclick="tutupLuarModal(event, 'modalIzin')">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Lapor Kehadiran & Izin Siswa</h3>
+            <button type="button" class="close-btn" onclick="tutupModal('modalIzin')">&times;</button>
+        </div>
+
+        <form onsubmit="kirimKeWA(event, 'izin')">
+            <div class="form-group">
+                <label>Nama Lengkap Siswa</label>
+                <input type="text" id="izinNama" placeholder="Contoh: Ahmad Fadli" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <select id="izinKelas" required>
+                        <option value="" disabled selected>Pilih Kelas</option>
+                        <option value="Kelas VII">Kelas VII</option>
+                        <option value="Kelas VIII">Kelas VIII</option>
+                        <option value="Kelas IX">Kelas IX</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <select id="izinKet">
+                        <option value="Sakit">Sakit</option>
+                        <option value="Izin Keperluan Keluarga">Izin Keperluan Keluarga</option>
+                        <option value="Terlambat">Terlambat</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nama Orang Tua / Wali & No. WhatsApp</label>
+                <input type="text" id="izinWali" placeholder="Contoh: Ibu Siti (0812-xxxx-xxxx)" required>
+            </div>
+            <div class="form-group">
+                <label>Alasan Singkat</label>
+                <textarea id="izinAlasan" placeholder="Tuliskan keterangan kondisi siswa..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn submit-navy">Kirim Laporan Kehadiran</button>
+        </form>
+
+        <hr style="margin:16px 0; border:none; border-top:1px solid #e2e8f0;">
+        <button type="button" class="submit-btn submit-purple" onclick="bukaModal('modalBK')">Buka Form Janji Konseling BK</button>
+        <button type="button" class="submit-btn submit-rose" onclick="bukaModal('modalAspirasi')">Buka Kotak Aspirasi Orang Tua</button>
+    </div>
+</div>
+
+<!-- MODAL 3: BUAT JANJI KONSELING BK -->
+<div class="modal-backdrop" id="modalBK" onclick="tutupLuarModal(event, 'modalBK')">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Buat Janji Konseling BK</h3>
+            <button type="button" class="close-btn" onclick="tutupModal('modalBK')">&times;</button>
+        </div>
+
+        <div class="info-banner">
+            Layanan Bimbingan Konseling SMP Negeri 4 Kota Binjai menjamin kerahasiaan dan kenyamanan komunikasi antara orang tua dan guru BK.
+        </div>
+
+        <form onsubmit="kirimKeWA(event, 'bk')">
+            <div class="form-group">
+                <label>Nama Orang Tua / Wali</label>
+                <input type="text" id="bkWali" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nama & Kelas Siswa</label>
+                    <input type="text" id="bkSiswa" placeholder="Contoh: Rina / VIII-1" required>
+                </div>
+                <div class="form-group">
+                    <label>Metode Konsultasi</label>
+                    <select id="bkMetode">
+                        <option value="Tatap Muka di Sekolah">Tatap Muka di Sekolah</option>
+                        <option value="Telepon / WhatsApp">Telepon / WhatsApp</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Topik Diskusi</label>
+                <textarea id="bkTopik" placeholder="Contoh: Konsultasi motivasi belajar atau penyesuaian pergaulan siswa..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn submit-purple">Ajukan Jadwal Konseling</button>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL 4: KOTAK ASPIRASI & MASUKAN ORANG TUA -->
+<div class="modal
