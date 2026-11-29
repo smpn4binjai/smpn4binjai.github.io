@@ -127,9 +127,45 @@
             animation: mengambang 3s ease-in-out infinite;
         }
 
-        .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: left; }
-        .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
-        .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+        /* WARNA TIAP LAMAN: MERAH, HIJAU, KUNING, BIRU */
+        .item {
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 14px;
+            text-align: left;
+            border: 1.5px solid #e2e8f0;
+        }
+        .item h4 { margin: 0 0 6px; font-size: 15px; }
+        .item p { margin: 0 0 11px; font-size: 12.5px; color: #334155; line-height: 1.5; }
+
+        .laman-hijau {
+            background: #f0fdf4;
+            border-color: #22c55e;
+            border-left: 6px solid #16a34a;
+        }
+        .laman-hijau h4 { color: #15803d; }
+
+        .laman-kuning {
+            background: #fefce8;
+            border-color: #eab308;
+            border-left: 6px solid #ca8a04;
+        }
+        .laman-kuning h4 { color: #a16207; }
+
+        .laman-merah {
+            background: #fff1f2;
+            border-color: #f43f5e;
+            border-left: 6px solid #e11d48;
+        }
+        .laman-merah h4 { color: #be123c; }
+
+        .laman-biru {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            border-left: 6px solid #1d4ed8;
+        }
+        .laman-biru h4 { color: #1e3a8a; }
+
         .btn-popup {
             display: inline-block;
             border: none;
@@ -145,7 +181,7 @@
         .btn-merah { background: #e11d48; }
         .btn-ungu { background: #4f46e5; }
         .btn-biru-tua { background: #1e3a8a; }
-        .btn-hijau-muda { background: #059669; }
+        .btn-hijau-muda { background: #16a34a; }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
@@ -263,6 +299,7 @@
 <body>
 <div class="container" id="atas">
 
+    <!-- POSTER & 6 TOMBOL NAVIGASI KE LAMAN MASING-MASING -->
     <div class="card">
         <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
         <div class="content">
@@ -271,14 +308,15 @@
             <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
             <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
-            <button type="button" class="menu-btn btn-secondary" onclick="bukaDialog('dlgSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
+            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
             <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
-            <button type="button" class="menu-btn" onclick="bukaDialog('dlgAspirasi')">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</button>
+            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
             <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
             <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
+    <!-- BERANDA & SINERGI 3 PILAR (BIRU) -->
     <div class="hero-box" id="beranda">
         <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
         <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
@@ -288,6 +326,7 @@
         <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
     </div>
 
+    <!-- KEPALA SEKOLAH (DENGAN ANIMASI FOTO) -->
     <div class="sambutan-bg-box">
         <div class="sambutan-bg-layer">
             <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
@@ -300,8 +339,10 @@
         </div>
     </div>
 
+    <!-- LAYANAN UTAMA PER LAMAN WARNA -->
     <div class="box">
-        <div class="item" id="panduan">
+        <!-- LAMAN HIJAU: PANDUAN -->
+        <div class="item laman-hijau" id="panduan">
             <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
             <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
             <button type="button" class="btn-popup btn-hijau-muda" onclick="bukaDialog('dlgSaku')">📖 Buka Buku Saku</button>
@@ -309,13 +350,15 @@
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <div class="item" id="akademik">
+        <!-- LAMAN KUNING: INFORMASI AKADEMIK -->
+        <div class="item laman-kuning" id="akademik">
             <h4>📅 Informasi Akademik &amp; Agenda Sekolah</h4>
             <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <div class="item" id="aspirasi">
+        <!-- LAMAN MERAH: RUANG ASPIRASI, KONSULTASI & LAPORAN -->
+        <div class="item laman-merah" id="aspirasi">
             <h4>🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</h4>
             <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
             <button type="button" class="btn-popup btn-merah" onclick="bukaDialog('dlgAspirasi')">✉️ Kotak Aspirasi</button>
@@ -325,13 +368,15 @@
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <div class="item" id="galeri">
+        <!-- LAMAN BIRU: GALERI -->
+        <div class="item laman-biru" id="galeri">
             <h4>📸 Galeri Praktik Baik dan Dokumentasi</h4>
             <p>Rekam jejak capaian prestasi akademik, non-akademik, ekstrakurikuler, dan pembiasaan karakter siswa SMPN 4 Binjai.</p>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
     </div>
 
+    <!-- KONTAK & FOOTER -->
     <div class="footer-box" id="kontak">
         <h3>SAHABAT - GEROTUPEDS</h3>
         <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
@@ -480,42 +525,3 @@ function bukaDialog(id) {
     const dlg = document.getElementById(id);
     if (dlg) {
         if (typeof dlg.showModal === "function") {
-            dlg.showModal();
-        } else {
-            dlg.setAttribute("open", "");
-        }
-    }
-}
-
-function kirimWA(e, jenis, dlgId) {
-    e.preventDefault();
-    let teks = "";
-
-    if (jenis === "aspirasi") {
-        teks = "*KOTAK ASPIRASI ORANG TUA - SAHABAT GEROTUPEDS*\n" +
-               "Nama: " + document.getElementById("fAspNama").value + "\n" +
-               "Kategori: " + document.getElementById("fAspKategori").value + "\n" +
-               "Isi: " + document.getElementById("fAspIsi").value;
-    } else if (jenis === "bk") {
-        teks = "*JANJI KONSELING BK - SAHABAT GEROTUPEDS*\n" +
-               "Orang Tua/Wali: " + document.getElementById("fBkWali").value + "\n" +
-               "Nama & Kelas Siswa: " + document.getElementById("fBkSiswa").value + "\n" +
-               "Metode: " + document.getElementById("fBkMetode").value + "\n" +
-               "Topik: " + document.getElementById("fBkTopik").value;
-    } else if (jenis === "izin") {
-        teks = "*LAPOR KEHADIRAN & IZIN SISWA - SAHABAT GEROTUPEDS*\n" +
-               "Nama Siswa: " + document.getElementById("fIzinNama").value + "\n" +
-               "Kelas: " + document.getElementById("fIzinKelas").value + "\n" +
-               "Keterangan: " + document.getElementById("fIzinKet").value + "\n" +
-               "Wali & WA: " + document.getElementById("fIzinWali").value + "\n" +
-               "Alasan: " + document.getElementById("fIzinAlasan").value;
-    }
-
-    e.target.reset();
-    const dlg = document.getElementById(dlgId);
-    if (dlg) dlg.close();
-    window.open("https://wa.me/" + NO_WA_SEKOLAH + "?text=" + encodeURIComponent(teks), "_blank");
-}
-</script>
-</body>
-</html>
