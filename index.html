@@ -150,29 +150,24 @@
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
 
-        /* POPUP MODAL */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.62);
-            z-index: 999999;
-            padding: 18px;
-            align-items: center;
-            justify-content: center;
-            overflow-y: auto;
-        }
-        .modal-box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 410px;
+        /* DIALOG POPUP */
+        dialog.popup-dialog {
+            border: none;
             border-radius: 26px;
             padding: 24px 22px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-            position: relative;
-            text-align: left;
+            width: 92%;
+            max-width: 410px;
             max-height: 90vh;
             overflow-y: auto;
+            background: #ffffff;
+            color: #111827;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            text-align: left;
+            margin: auto;
+        }
+        dialog.popup-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(2px);
         }
         .modal-top {
             display: flex;
@@ -199,6 +194,9 @@
             line-height: 1;
             cursor: pointer;
             flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .field-group { margin-bottom: 15px; }
         .field-row {
@@ -273,9 +271,9 @@
             <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
             <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
-            <button type="button" class="menu-btn btn-secondary" onclick="showModal('popupSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
+            <button type="button" class="menu-btn btn-secondary" onclick="bukaDialog('dlgSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
             <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
-            <button type="button" class="menu-btn" onclick="showModal('popupAspirasi')">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</button>
+            <button type="button" class="menu-btn" onclick="bukaDialog('dlgAspirasi')">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</button>
             <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
             <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
@@ -306,7 +304,7 @@
         <div class="item" id="panduan">
             <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
             <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
-            <button type="button" class="btn-popup btn-hijau-muda" onclick="showModal('popupSaku')">📖 Buka Buku Saku</button>
+            <button type="button" class="btn-popup btn-hijau-muda" onclick="bukaDialog('dlgSaku')">📖 Buka Buku Saku</button>
             <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
@@ -320,9 +318,9 @@
         <div class="item" id="aspirasi">
             <h4>🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</h4>
             <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
-            <button type="button" class="btn-popup btn-merah" onclick="showModal('popupAspirasi')">✉️ Kotak Aspirasi</button>
-            <button type="button" class="btn-popup btn-ungu" onclick="showModal('popupBK')">🤝 Janji Konseling BK</button>
-            <button type="button" class="btn-popup btn-biru-tua" onclick="showModal('popupIzin')">📝 Lapor Kehadiran &amp; Izin</button>
+            <button type="button" class="btn-popup btn-merah" onclick="bukaDialog('dlgAspirasi')">✉️ Kotak Aspirasi</button>
+            <button type="button" class="btn-popup btn-ungu" onclick="bukaDialog('dlgBK')">🤝 Janji Konseling BK</button>
+            <button type="button" class="btn-popup btn-biru-tua" onclick="bukaDialog('dlgIzin')">📝 Lapor Kehadiran &amp; Izin</button>
             <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
@@ -347,169 +345,177 @@
     </div>
 </div>
 
-<!-- POPUP 1: KOTAK ASPIRASI -->
-<div class="modal-overlay" id="popupAspirasi" onclick="if(event.target===this)hideAllModal()">
-    <div class="modal-box">
-        <div class="modal-top">
-            <h3 class="modal-heading">Kotak Aspirasi &amp; Masukan<br>Orang Tua</h3>
-            <button type="button" class="modal-close" onclick="hideAllModal()">&times;</button>
+<!-- DIALOG 1: KOTAK ASPIRASI -->
+<dialog class="popup-dialog" id="dlgAspirasi" onclick="if(event.target===this)this.close()">
+    <div class="modal-top">
+        <h3 class="modal-heading">Kotak Aspirasi &amp; Masukan<br>Orang Tua</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('dlgAspirasi').close()">&times;</button>
+    </div>
+    <form onsubmit="kirimWA(event, 'aspirasi', 'dlgAspirasi')">
+        <div class="field-group">
+            <label class="field-label">Nama Pengirim (Boleh Inisial)</label>
+            <input type="text" id="fAspNama" class="field-input" placeholder="Contoh: Orang Tua Siswa Kelas VII" required>
         </div>
-        <form onsubmit="kirimAspirasi(event)">
+        <div class="field-group">
+            <label class="field-label">Kategori Masukan</label>
+            <select id="fAspKategori" class="field-select">
+                <option value="Saran Pembelajaran & Akademik">Saran Pembelajaran &amp; Akademik</option>
+                <option value="Fasilitas & Lingkungan Sekolah">Fasilitas &amp; Lingkungan Sekolah</option>
+                <option value="Kedisiplinan & Karakter Siswa">Kedisiplinan &amp; Karakter Siswa</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <label class="field-label">Isi Aspirasi / Usulan</label>
+            <textarea id="fAspIsi" class="field-textarea" placeholder="Tuliskan saran atau masukan membangun Anda di sini..." required></textarea>
+        </div>
+        <button type="submit" class="btn-kirim btn-kirim-merah">Kirim Aspirasi</button>
+    </form>
+</dialog>
+
+<!-- DIALOG 2: BUKU SAKU -->
+<dialog class="popup-dialog" id="dlgSaku" onclick="if(event.target===this)this.close()">
+    <div class="modal-top">
+        <h3 class="modal-heading">Buku Saku Orang Tua Peduli<br>Sekolah</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('dlgSaku').close()">&times;</button>
+    </div>
+    <div class="saku-item utama">
+        <h5>1. Jam Masuk &amp; Kedisiplinan</h5>
+        <p>Siswa hadir di sekolah paling lambat pukul 07.25 WIB dengan seragam rapi sesuai ketentuan hari.</p>
+    </div>
+    <div class="saku-item">
+        <h5>2. Pendampingan Belajar di Rumah</h5>
+        <p>Luangkan waktu 15–30 menit setiap malam untuk menanyakan pengalaman belajar anak di sekolah.</p>
+    </div>
+    <div class="saku-item">
+        <h5>3. Sekolah Ramah Anak &amp; Anti-Perundungan</h5>
+        <p>Segera komunikasikan dengan Wali Kelas atau Guru BK jika menemukan perubahan perilaku pada anak.</p>
+    </div>
+</dialog>
+
+<!-- DIALOG 3: JANJI KONSELING BK -->
+<dialog class="popup-dialog" id="dlgBK" onclick="if(event.target===this)this.close()">
+    <div class="modal-top">
+        <h3 class="modal-heading">Buat Janji Konseling BK</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('dlgBK').close()">&times;</button>
+    </div>
+    <div class="bk-info">
+        Layanan Bimbingan Konseling SMP Negeri 4 Kota Binjai menjamin kerahasiaan dan kenyamanan komunikasi antara orang tua dan guru BK.
+    </div>
+    <form onsubmit="kirimWA(event, 'bk', 'dlgBK')">
+        <div class="field-group">
+            <label class="field-label">Nama Orang Tua / Wali</label>
+            <input type="text" id="fBkWali" class="field-input" placeholder="Masukkan nama lengkap Anda" required>
+        </div>
+        <div class="field-row">
             <div class="field-group">
-                <label class="field-label">Nama Pengirim (Boleh Inisial)</label>
-                <input type="text" id="fAspNama" class="field-input" placeholder="Contoh: Orang Tua Siswa Kelas VII" required>
+                <label class="field-label">Nama &amp; Kelas Siswa</label>
+                <input type="text" id="fBkSiswa" class="field-input" placeholder="Contoh: Rina / VIII-1" required>
             </div>
             <div class="field-group">
-                <label class="field-label">Kategori Masukan</label>
-                <select id="fAspKategori" class="field-select">
-                    <option value="Saran Pembelajaran & Akademik">Saran Pembelajaran &amp; Akademik</option>
-                    <option value="Fasilitas & Lingkungan Sekolah">Fasilitas &amp; Lingkungan Sekolah</option>
-                    <option value="Kedisiplinan & Karakter Siswa">Kedisiplinan &amp; Karakter Siswa</option>
-                    <option value="Lainnya">Lainnya</option>
+                <label class="field-label">Metode Konsultasi</label>
+                <select id="fBkMetode" class="field-select">
+                    <option value="Tatap Muka di Sekolah">Tatap Muka di Sekolah</option>
+                    <option value="Telepon / WhatsApp">Telepon / WhatsApp</option>
+                </select>
+            </div>
+        </div>
+        <div class="field-group">
+            <label class="field-label">Topik Diskusi</label>
+            <textarea id="fBkTopik" class="field-textarea" placeholder="Contoh: Konsultasi motivasi belajar atau penyesuaian pergaulan siswa..." required></textarea>
+        </div>
+        <button type="submit" class="btn-kirim btn-kirim-ungu">Ajukan Jadwal Konseling</button>
+    </form>
+</dialog>
+
+<!-- DIALOG 4: LAPOR KEHADIRAN & IZIN -->
+<dialog class="popup-dialog" id="dlgIzin" onclick="if(event.target===this)this.close()">
+    <div class="modal-top">
+        <h3 class="modal-heading">Lapor Kehadiran &amp; Izin Siswa</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('dlgIzin').close()">&times;</button>
+    </div>
+    <form onsubmit="kirimWA(event, 'izin', 'dlgIzin')">
+        <div class="field-group">
+            <label class="field-label">Nama Lengkap Siswa</label>
+            <input type="text" id="fIzinNama" class="field-input" placeholder="Contoh: Ahmad Fadli" required>
+        </div>
+        <div class="field-row">
+            <div class="field-group">
+                <label class="field-label">Kelas</label>
+                <select id="fIzinKelas" class="field-select" required>
+                    <option value="" disabled selected>Pilih Kelas</option>
+                    <option value="Kelas VII">Kelas VII</option>
+                    <option value="Kelas VIII">Kelas VIII</option>
+                    <option value="Kelas IX">Kelas IX</option>
                 </select>
             </div>
             <div class="field-group">
-                <label class="field-label">Isi Aspirasi / Usulan</label>
-                <textarea id="fAspIsi" class="field-textarea" placeholder="Tuliskan saran atau masukan membangun Anda di sini..." required></textarea>
+                <label class="field-label">Keterangan</label>
+                <select id="fIzinKet" class="field-select">
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin Keperluan Keluarga">Izin Keperluan Keluarga</option>
+                    <option value="Terlambat">Terlambat</option>
+                </select>
             </div>
-            <button type="submit" class="btn-kirim btn-kirim-merah">Kirim Aspirasi</button>
-        </form>
-    </div>
-</div>
-
-<!-- POPUP 2: BUKU SAKU -->
-<div class="modal-overlay" id="popupSaku" onclick="if(event.target===this)hideAllModal()">
-    <div class="modal-box">
-        <div class="modal-top">
-            <h3 class="modal-heading">Buku Saku Orang Tua Peduli<br>Sekolah</h3>
-            <button type="button" class="modal-close" onclick="hideAllModal()">&times;</button>
         </div>
-        <div class="saku-item utama">
-            <h5>1. Jam Masuk &amp; Kedisiplinan</h5>
-            <p>Siswa hadir di sekolah paling lambat pukul 07.25 WIB dengan seragam rapi sesuai ketentuan hari.</p>
+        <div class="field-group">
+            <label class="field-label">Nama Orang Tua / Wali &amp; No. WhatsApp</label>
+            <input type="text" id="fIzinWali" class="field-input" placeholder="Contoh: Ibu Siti (0812-xxxx-xxxx)" required>
         </div>
-        <div class="saku-item">
-            <h5>2. Pendampingan Belajar di Rumah</h5>
-            <p>Luangkan waktu 15–30 menit setiap malam untuk menanyakan pengalaman belajar anak di sekolah.</p>
+        <div class="field-group">
+            <label class="field-label">Alasan Singkat</label>
+            <textarea id="fIzinAlasan" class="field-textarea" placeholder="Tuliskan keterangan kondisi siswa..." required></textarea>
         </div>
-        <div class="saku-item">
-            <h5>3. Sekolah Ramah Anak &amp; Anti-Perundungan</h5>
-            <p>Segera komunikasikan dengan Wali Kelas atau Guru BK jika menemukan perubahan perilaku pada anak.</p>
-        </div>
-    </div>
-</div>
-
-<!-- POPUP 3: JANJI KONSELING BK -->
-<div class="modal-overlay" id="popupBK" onclick="if(event.target===this)hideAllModal()">
-    <div class="modal-box">
-        <div class="modal-top">
-            <h3 class="modal-heading">Buat Janji Konseling BK</h3>
-            <button type="button" class="modal-close" onclick="hideAllModal()">&times;</button>
-        </div>
-        <div class="bk-info">
-            Layanan Bimbingan Konseling SMP Negeri 4 Kota Binjai menjamin kerahasiaan dan kenyamanan komunikasi antara orang tua dan guru BK.
-        </div>
-        <form onsubmit="kirimBK(event)">
-            <div class="field-group">
-                <label class="field-label">Nama Orang Tua / Wali</label>
-                <input type="text" id="fBkWali" class="field-input" placeholder="Masukkan nama lengkap Anda" required>
-            </div>
-            <div class="field-row">
-                <div class="field-group">
-                    <label class="field-label">Nama &amp; Kelas Siswa</label>
-                    <input type="text" id="fBkSiswa" class="field-input" placeholder="Contoh: Rina / VIII-1" required>
-                </div>
-                <div class="field-group">
-                    <label class="field-label">Metode Konsultasi</label>
-                    <select id="fBkMetode" class="field-select">
-                        <option value="Tatap Muka di Sekolah">Tatap Muka di Sekolah</option>
-                        <option value="Telepon / WhatsApp">Telepon / WhatsApp</option>
-                    </select>
-                </div>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Topik Diskusi</label>
-                <textarea id="fBkTopik" class="field-textarea" placeholder="Contoh: Konsultasi motivasi belajar atau penyesuaian pergaulan siswa..." required></textarea>
-            </div>
-            <button type="submit" class="btn-kirim btn-kirim-ungu">Ajukan Jadwal Konseling</button>
-        </form>
-    </div>
-</div>
-
-<!-- POPUP 4: LAPOR KEHADIRAN & IZIN -->
-<div class="modal-overlay" id="popupIzin" onclick="if(event.target===this)hideAllModal()">
-    <div class="modal-box">
-        <div class="modal-top">
-            <h3 class="modal-heading">Lapor Kehadiran &amp; Izin Siswa</h3>
-            <button type="button" class="modal-close" onclick="hideAllModal()">&times;</button>
-        </div>
-        <form onsubmit="kirimIzin(event)">
-            <div class="field-group">
-                <label class="field-label">Nama Lengkap Siswa</label>
-                <input type="text" id="fIzinNama" class="field-input" placeholder="Contoh: Ahmad Fadli" required>
-            </div>
-            <div class="field-row">
-                <div class="field-group">
-                    <label class="field-label">Kelas</label>
-                    <select id="fIzinKelas" class="field-select" required>
-                        <option value="" disabled selected>Pilih Kelas</option>
-                        <option value="Kelas VII">Kelas VII</option>
-                        <option value="Kelas VIII">Kelas VIII</option>
-                        <option value="Kelas IX">Kelas IX</option>
-                    </select>
-                </div>
-                <div class="field-group">
-                    <label class="field-label">Keterangan</label>
-                    <select id="fIzinKet" class="field-select">
-                        <option value="Sakit">Sakit</option>
-                        <option value="Izin Keperluan Keluarga">Izin Keperluan Keluarga</option>
-                        <option value="Terlambat">Terlambat</option>
-                    </select>
-                </div>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Nama Orang Tua / Wali &amp; No. WhatsApp</label>
-                <input type="text" id="fIzinWali" class="field-input" placeholder="Contoh: Ibu Siti (0812-xxxx-xxxx)" required>
-            </div>
-            <div class="field-group">
-                <label class="field-label">Alasan Singkat</label>
-                <textarea id="fIzinAlasan" class="field-textarea" placeholder="Tuliskan keterangan kondisi siswa..." required></textarea>
-            </div>
-            <button type="submit" class="btn-kirim btn-kirim-biru">Kirim Laporan Kehadiran</button>
-        </form>
-    </div>
-</div>
+        <button type="submit" class="btn-kirim btn-kirim-biru">Kirim Laporan Kehadiran</button>
+    </form>
+</dialog>
 
 <script>
-var WA_NO = "6281200000000";
-function hideAllModal() {
-    var list = document.getElementsByClassName("modal-overlay");
-    for (var i = 0; i < list.length; i++) {
-        list[i].style.display = "none";
+const NO_WA_SEKOLAH = "6281200000000";
+
+function bukaDialog(id) {
+    document.querySelectorAll("dialog.popup-dialog").forEach(d => {
+        if (d.open) d.close();
+    });
+    const dlg = document.getElementById(id);
+    if (dlg) {
+        if (typeof dlg.showModal === "function") {
+            dlg.showModal();
+        } else {
+            dlg.setAttribute("open", "");
+        }
     }
 }
-function showModal(id) {
-    hideAllModal();
-    var el = document.getElementById(id);
-    if (el) el.style.display = "flex";
-}
-function bukaWA(pesan) {
-    window.open("https://wa.me/" + WA_NO + "?text=" + encodeURIComponent(pesan), "_blank");
-}
-function kirimAspirasi(e) {
+
+function kirimWA(e, jenis, dlgId) {
     e.preventDefault();
-    var p = "*ASPIRASI ORANG TUA - SAHABAT GEROTUPEDS*%0ANama: " + encodeURIComponent(document.getElementById("fAspNama").value) + "%0AKategori: " + encodeURIComponent(document.getElementById("fAspKategori").value) + "%0AIsi: " + encodeURIComponent(document.getElementById("fAspIsi").value);
+    let teks = "";
+
+    if (jenis === "aspirasi") {
+        teks = "*KOTAK ASPIRASI ORANG TUA - SAHABAT GEROTUPEDS*\n" +
+               "Nama: " + document.getElementById("fAspNama").value + "\n" +
+               "Kategori: " + document.getElementById("fAspKategori").value + "\n" +
+               "Isi: " + document.getElementById("fAspIsi").value;
+    } else if (jenis === "bk") {
+        teks = "*JANJI KONSELING BK - SAHABAT GEROTUPEDS*\n" +
+               "Orang Tua/Wali: " + document.getElementById("fBkWali").value + "\n" +
+               "Nama & Kelas Siswa: " + document.getElementById("fBkSiswa").value + "\n" +
+               "Metode: " + document.getElementById("fBkMetode").value + "\n" +
+               "Topik: " + document.getElementById("fBkTopik").value;
+    } else if (jenis === "izin") {
+        teks = "*LAPOR KEHADIRAN & IZIN SISWA - SAHABAT GEROTUPEDS*\n" +
+               "Nama Siswa: " + document.getElementById("fIzinNama").value + "\n" +
+               "Kelas: " + document.getElementById("fIzinKelas").value + "\n" +
+               "Keterangan: " + document.getElementById("fIzinKet").value + "\n" +
+               "Wali & WA: " + document.getElementById("fIzinWali").value + "\n" +
+               "Alasan: " + document.getElementById("fIzinAlasan").value;
+    }
+
     e.target.reset();
-    hideAllModal();
-    window.open("https://wa.me/" + WA_NO + "?text=" + p, "_blank");
+    const dlg = document.getElementById(dlgId);
+    if (dlg) dlg.close();
+    window.open("https://wa.me/" + NO_WA_SEKOLAH + "?text=" + encodeURIComponent(teks), "_blank");
 }
-function kirimBK(e) {
-    e.preventDefault();
-    var p = "*JANJI KONSELING BK - SAHABAT GEROTUPEDS*%0AWali: " + encodeURIComponent(document.getElementById("fBkWali").value) + "%0ASiswa: " + encodeURIComponent(document.getElementById("fBkSiswa").value) + "%0AMetode: " + encodeURIComponent(document.getElementById("fBkMetode").value) + "%0ATopik: " + encodeURIComponent(document.getElementById("fBkTopik").value);
-    e.target.reset();
-    hideAllModal();
-    window.open("https://wa.me/" + WA_NO + "?text=" + p, "_blank");
-}
-function kirimIzin(e) {
-    e.preventDefault();
-    var p = "*LAPOR KEHADIRAN & IZIN - SAHABAT GEROTUPEDS*%0ANama: " + encodeURIComponent(document.getElementById("fI
+</script>
+</body>
+</html>
