@@ -8,188 +8,49 @@
     <style>
         html { scroll-behavior: smooth; }
         * { box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #dbeafe;
-            margin: 0;
-            padding: 20px 14px;
-            display: flex;
-            justify-content: center;
-            color: #1e293b;
-        }
+        body { font-family: 'Segoe UI', sans-serif; background: #dbeafe; margin: 0; padding: 20px 14px; display: flex; justify-content: center; color: #1e293b; }
         .container { max-width: 480px; width: 100%; }
-        .card {
-            background: #ffffff;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            text-align: center;
-            margin-bottom: 18px;
-        }
+        .card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: center; margin-bottom: 18px; }
         .banner-poster { width: 100%; display: block; border-bottom: 3px solid #1e3a8a; }
-        .content { padding: 0 20px 25px 20px; }
-        .logo-img {
-            width: 95px;
-            height: 95px;
-            object-fit: cover;
-            border-radius: 50%;
-            margin: -48px auto 10px;
-            display: block;
-            background: white;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
+        .content { padding: 0 20px 25px; }
+        .logo-img { width: 95px; height: 95px; object-fit: cover; border-radius: 50%; margin: -48px auto 10px; display: block; background: #fff; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         h1 { font-size: 21px; color: #1e3a8a; margin: 0 0 4px; }
         .kepanjangan { font-size: 11.5px; font-weight: 600; color: #15803d; margin: 0 0 18px; }
-        .menu-btn {
-            display: block;
-            background: #1d4ed8;
-            color: white;
-            text-decoration: none;
-            padding: 13px;
-            margin: 10px 0;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 14px;
-        }
+        .menu-btn { display: block; background: #1d4ed8; color: #fff; text-decoration: none; padding: 13px; margin: 10px 0; border-radius: 10px; font-weight: 600; font-size: 14px; }
         .btn-secondary { background: #0284c7; }
         .btn-wa { background: #16a34a; }
-        .hero-box {
-            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
-            color: white;
-            padding: 22px 18px;
-            border-radius: 18px;
-            margin-bottom: 16px;
-        }
+        .hero-box { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 22px 18px; border-radius: 18px; margin-bottom: 16px; }
         .hero-box h2 { margin: 0 0 8px; font-size: 19px; }
         .hero-box p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; margin: 0 0 12px; }
         .pilar { background: rgba(255,255,255,0.12); padding: 12px; border-radius: 12px; margin-top: 8px; text-align: left; }
         .pilar h4 { margin: 0 0 3px; font-size: 13.5px; color: #fde047; }
         .pilar p { margin: 0; font-size: 12px; color: #fff; }
-        .box {
-            background: white;
-            padding: 20px 16px;
-            border-radius: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-        }
-
-        /* SAMBUTAN KEPALA SEKOLAH */
-        @keyframes mengambang {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .sambutan-bg-box {
-            position: relative;
-            overflow: hidden;
-            border-radius: 18px;
-            margin-bottom: 16px;
-            padding: 24px 18px;
-            background: #0f172a;
-            color: white;
-            text-align: center;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-        }
-        .sambutan-bg-layer { position: absolute; inset: 0; z-index: 1; }
-        .sambutan-bg-foto { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; opacity: 0.35; }
-        .sambutan-bg-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.90)); z-index: 2; }
-        .sambutan-content { position: relative; z-index: 3; }
-        .foto-kepsek-anim {
-            width: 105px; height: 105px; border-radius: 50%; object-fit: cover;
-            border: 3px solid #eab308; box-shadow: 0 6px 16px rgba(0,0,0,0.4);
-            margin: 0 auto 10px; display: block; animation: mengambang 3s ease-in-out infinite;
-        }
-
-        /* KARTU LAYANAN */
+        .box { background: #fff; padding: 20px 16px; border-radius: 18px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+        @keyframes mengambang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .sambutan-bg-box { position: relative; overflow: hidden; border-radius: 18px; margin-bottom: 16px; padding: 24px 18px; background: #0f172a; color: #fff; text-align: center; box-shadow: 0 10px 24px rgba(15,23,42,0.22); }
+        .sambutan-bg-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+        .sambutan-content { position: relative; z-index: 2; }
+        .foto-kepsek-anim { width: 105px; height: 105px; border-radius: 50%; object-fit: cover; border: 3px solid #eab308; margin: 0 auto 10px; display: block; animation: mengambang 3s ease-in-out infinite; }
         .item { border: 1px solid #e2e8f0; border-radius: 14px; padding: 15px; margin-bottom: 12px; text-align: left; }
         .item h4 { margin: 0 0 5px; font-size: 15px; color: #0f172a; }
-        .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
-        .open-modal-btn {
-            background: none; border: none; padding: 0; color: #1d4ed8;
-            font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
-        }
-        .open-modal-btn.amber { color: #d97706; }
-        .open-modal-btn.green { color: #059669; }
-        .open-modal-btn.rose { color: #e11d48; }
+        .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; }
+        .open-modal-btn { background: none; border: none; padding: 0; color: #1d4ed8; font-weight: 700; font-size: 13px; cursor: pointer; }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 6px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
-        .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
-
-        /* POP-UP MODAL (SESUAI 6 GAMBAR) */
-        .modal-backdrop {
-            display: none; position: fixed; inset: 0;
-            background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
-            z-index: 999; justify-content: center; align-items: center; padding: 16px;
-        }
-        .modal-card {
-            background: #ffffff; width: 100%; max-width: 420px; border-radius: 22px;
-            padding: 22px 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-            max-height: 90vh; overflow-y: auto; text-align: left;
-            animation: popIn 0.2s ease-out;
-        }
-        @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 10px; }
-        .modal-header h3 { margin: 0; font-size: 18px; color: #0f172a; line-height: 1.3; }
-        .close-btn {
-            background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%;
-            font-size: 16px; font-weight: 700; color: #475569; cursor: pointer; flex-shrink: 0;
-        }
-        .form-group { margin-bottom: 12px; }
-        .form-row { display: flex; gap: 10px; }
-        .form-row .form-group { flex: 1; }
-        label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-        input, select, textarea {
-            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
-            font-size: 13px; font-family: inherit; color: #0f172a; background: #fff;
-        }
-        textarea { resize: vertical; min-height: 75px; }
-        .submit-btn {
-            width: 100%; padding: 13px; border: none; border-radius: 12px; color: white;
-            font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 6px;
-        }
-        .btn-navy { background: #1e3a8a; }
-        .btn-indigo { background: #4338ca; }
-        .btn-crimson { background: #e11d48; }
-        .info-note { background: #eff6ff; color: #1e3a8a; padding: 11px 12px; border-radius: 12px; font-size: 12px; line-height: 1.45; margin-bottom: 14px; }
-        .agenda-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-bottom: 10px; background: #f8fafc; }
-        .agenda-card.mint { background: #ecfdf5; border-color: #a7f3d0; }
-        .agenda-card.gold { background: #fefce8; border-color: #fef08a; }
-        .agenda-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; display: block; }
-        .agenda-card h4 { margin: 0 0 4px; font-size: 14px; color: #0f172a; }
-        .agenda-card p { margin: 0; font-size: 12px; color: #475569; line-height: 1.4; }
+        .footer-box h3 { color: #fff; margin: 0 0 6px; font-size: 16px; }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+        .modal-card { background: #fff; width: 100%; max-width: 420px; border-radius: 22px; padding: 22px 20px; max-height: 90vh; overflow-y: auto; text-align: left; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-header h3 { margin: 0; font-size: 17px; color: #0f172a; }
+        .close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; }
+        .submit-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 6px; background: #1e3a8a; }
+        .agenda-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+        .agenda-card h4 { margin: 0 0 4px; font-size: 14px; }
+        .agenda-card p { margin: 0; font-size: 12px; color: #475569; }
     </style>
 </head>
 <body>
 <div class="container" id="atas">
-
-    <!-- POSTER & 6 TOMBOL UTAMA -->
-    <div class="card">
-        <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
-        <div class="content">
-            <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
-            <h1>SAHABAT GEROTUPEDS</h1>
-            <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
-
-            <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
-            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi & Laporan</a>
-            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
-            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
-        </div>
-    </div>
-
-    <!-- BERANDA & SINERGI 3 PILAR -->
-    <div class="hero-box" id="beranda">
-        <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
-        <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
-        <div class="pilar"><h4>💬 Komunikasi Dua Arah</h4><p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p></div>
-        <div class="pilar"><h4>📈 Pemantauan Kehadiran & Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
-        <div class="pilar"><h4>🤝 Gerakan Orang Tua Peduli</h4><p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p></div>
-        <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
-    </div>
-
-    <!-- KEPALA SEKOLAH -->
-    <div class="sambutan-bg-box">
-        <div class="sambutan-bg-layer">
-            <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
