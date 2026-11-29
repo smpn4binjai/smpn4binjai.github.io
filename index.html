@@ -41,22 +41,28 @@
         }
         h1 { font-size: 21px; color: #1e3a8a; margin: 0 0 4px; }
         .kepanjangan { font-size: 11.5px; font-weight: 600; color: #15803d; margin: 0 0 18px; }
+
+        /* TOMBOL PENCARI LAMAN SESUAI WARNA RUMAH LAMAN */
         .menu-btn {
             display: block;
-            background: #1d4ed8;
-            color: white;
             text-decoration: none;
             padding: 13px;
             margin: 10px 0;
             border-radius: 10px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             border: none;
             width: 100%;
             cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
         }
-        .btn-secondary { background: #0284c7; }
-        .btn-wa { background: #16a34a; }
+        .nav-biru { background-color: #1d4ed8 !important; color: #ffffff !important; }
+        .nav-biru-muda { background-color: #0284c7 !important; color: #ffffff !important; }
+        .nav-hijau { background-color: #16a34a !important; color: #ffffff !important; }
+        .nav-hijau-tua { background-color: #15803d !important; color: #ffffff !important; }
+        .nav-kuning { background-color: #eab308 !important; color: #1e293b !important; }
+        .nav-merah { background-color: #e11d48 !important; color: #ffffff !important; }
+
         .hero-box {
             background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
             color: white;
@@ -299,20 +305,20 @@
 <body>
 <div class="container" id="atas">
 
-    <!-- POSTER & 6 TOMBOL NAVIGASI KE LAMAN MASING-MASING -->
+    <!-- POSTER & 6 TOMBOL PENCARI LAMAN SESUAI WARNA RUMAH LAMAN -->
     <div class="card">
         <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
         <div class="content">
             <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
             <h1>SAHABAT GEROTUPEDS</h1>
-            <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
+            <div class="kepanjangan">Satu Aplikasi Hadirkan Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
-            <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
-            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
-            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
-            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
+            <a href="#beranda" class="menu-btn nav-biru">🏠 Beranda &amp; Panduan Kemitraan</a>
+            <a href="#panduan" class="menu-btn nav-hijau">📚 Panduan Pendampingan Belajar di Rumah</a>
+            <a href="#akademik" class="menu-btn nav-kuning">📅 Informasi Akademik &amp; Agenda Sekolah</a>
+            <a href="#aspirasi" class="menu-btn nav-merah">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
+            <a href="#galeri" class="menu-btn nav-biru-muda">📸 Galeri Praktik Baik dan Dokumentasi</a>
+            <a href="#kontak" class="menu-btn nav-hijau-tua">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
@@ -525,3 +531,42 @@ function bukaDialog(id) {
     const dlg = document.getElementById(id);
     if (dlg) {
         if (typeof dlg.showModal === "function") {
+            dlg.showModal();
+        } else {
+            dlg.setAttribute("open", "");
+        }
+    }
+}
+
+function kirimWA(e, jenis, dlgId) {
+    e.preventDefault();
+    let teks = "";
+
+    if (jenis === "aspirasi") {
+        teks = "*KOTAK ASPIRASI ORANG TUA - SAHABAT GEROTUPEDS*\n" +
+               "Nama: " + document.getElementById("fAspNama").value + "\n" +
+               "Kategori: " + document.getElementById("fAspKategori").value + "\n" +
+               "Isi: " + document.getElementById("fAspIsi").value;
+    } else if (jenis === "bk") {
+        teks = "*JANJI KONSELING BK - SAHABAT GEROTUPEDS*\n" +
+               "Orang Tua/Wali: " + document.getElementById("fBkWali").value + "\n" +
+               "Nama & Kelas Siswa: " + document.getElementById("fBkSiswa").value + "\n" +
+               "Metode: " + document.getElementById("fBkMetode").value + "\n" +
+               "Topik: " + document.getElementById("fBkTopik").value;
+    } else if (jenis === "izin") {
+        teks = "*LAPOR KEHADIRAN & IZIN SISWA - SAHABAT GEROTUPEDS*\n" +
+               "Nama Siswa: " + document.getElementById("fIzinNama").value + "\n" +
+               "Kelas: " + document.getElementById("fIzinKelas").value + "\n" +
+               "Keterangan: " + document.getElementById("fIzinKet").value + "\n" +
+               "Wali & WA: " + document.getElementById("fIzinWali").value + "\n" +
+               "Alasan: " + document.getElementById("fIzinAlasan").value;
+    }
+
+    e.target.reset();
+    const dlg = document.getElementById(dlgId);
+    if (dlg) dlg.close();
+    window.open("https://wa.me/" + NO_WA_SEKOLAH + "?text=" + encodeURIComponent(teks), "_blank");
+}
+</script>
+</body>
+</html>
