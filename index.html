@@ -28,23 +28,85 @@
         }
         .banner-poster { width: 100%; display: block; border-bottom: 3px solid #1e3a8a; }
         .content { padding: 0 20px 25px 20px; }
+
+        /* BORDER AVATAR DENGAN ANIMASI LAPISAN WARNA PUTIH */
+        .logo-ring {
+            position: relative;
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            margin: -52px auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.45), #ffffff);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+            z-index: 2;
+        }
+        .logo-ring::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            animation: denyutLapisanPutih 2.4s ease-out infinite;
+            pointer-events: none;
+        }
+        .logo-ring::after {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(255, 255, 255, 0.95) 0deg 75deg,
+                rgba(255, 255, 255, 0.12) 75deg 180deg,
+                rgba(255, 255, 255, 0.85) 180deg 255deg,
+                rgba(255, 255, 255, 0.12) 255deg 360deg
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            animation: putarLapisanPutih 3.6s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes denyutLapisanPutih {
+            0% {
+                transform: scale(0.96);
+                opacity: 0.95;
+            }
+            75% {
+                transform: scale(1.18);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.18);
+                opacity: 0;
+            }
+        }
+        @keyframes putarLapisanPutih {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
         .logo-img {
-            width: 95px;
-            height: 95px;
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             border-radius: 50%;
-            margin: -48px auto 10px;
             display: block;
             background: white;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid #ffffff;
         }
+
         h1 { font-size: 21px; color: #1e3a8a; margin: 0 0 4px; }
         .kepanjangan { font-size: 11.5px; font-weight: 600; color: #15803d; margin: 0 0 18px; }
 
-        /* TOMBOL PENCARI LAMAN SESUAI WARNA RUMAH LAMAN */
         .menu-btn {
             display: block;
+            background-color: #1d4ed8;
+            color: #ffffff;
             text-decoration: none;
             padding: 13px;
             margin: 10px 0;
@@ -56,12 +118,14 @@
             cursor: pointer;
             box-shadow: 0 3px 8px rgba(0,0,0,0.08);
         }
-        .nav-biru { background-color: #1d4ed8 !important; color: #ffffff !important; }
-        .nav-biru-muda { background-color: #0284c7 !important; color: #ffffff !important; }
-        .nav-hijau { background-color: #16a34a !important; color: #ffffff !important; }
-        .nav-hijau-tua { background-color: #15803d !important; color: #ffffff !important; }
-        .nav-kuning { background-color: #eab308 !important; color: #1e293b !important; }
-        .nav-merah { background-color: #e11d48 !important; color: #ffffff !important; }
+        .btn-secondary { background-color: #0284c7; color: #ffffff; }
+        .btn-wa { background-color: #16a34a; color: #ffffff; }
+
+        /* TOMBOL PENCARI LAMAN PENDAMPINGAN BELAJAR DI RUMAH: HIJAU MUDA */
+        .nav-panduan-hijau-muda {
+            background-color: #22c55e !important;
+            color: #052e16 !important;
+        }
 
         .hero-box {
             background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
@@ -133,44 +197,26 @@
             animation: mengambang 3s ease-in-out infinite;
         }
 
-        /* WARNA TIAP LAMAN: MERAH, HIJAU, KUNING, BIRU */
         .item {
+            border: 1.5px solid #e2e8f0;
             border-radius: 14px;
             padding: 15px;
             margin-bottom: 14px;
             text-align: left;
-            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
         }
-        .item h4 { margin: 0 0 6px; font-size: 15px; }
+        .item h4 { margin: 0 0 6px; font-size: 15px; color: #1e3a8a; }
         .item p { margin: 0 0 11px; font-size: 12.5px; color: #334155; line-height: 1.5; }
 
-        .laman-hijau {
-            background: #f0fdf4;
-            border-color: #22c55e;
-            border-left: 6px solid #16a34a;
+        /* RUMAH LAMAN PENDAMPINGAN BELAJAR DI RUMAH: HIJAU MUDA */
+        .rumah-hijau-muda {
+            background-color: #dcfce7 !important;
+            border: 1.5px solid #4ade80 !important;
+            border-left: 6px solid #22c55e !important;
         }
-        .laman-hijau h4 { color: #15803d; }
-
-        .laman-kuning {
-            background: #fefce8;
-            border-color: #eab308;
-            border-left: 6px solid #ca8a04;
+        .rumah-hijau-muda h4 {
+            color: #166534 !important;
         }
-        .laman-kuning h4 { color: #a16207; }
-
-        .laman-merah {
-            background: #fff1f2;
-            border-color: #f43f5e;
-            border-left: 6px solid #e11d48;
-        }
-        .laman-merah h4 { color: #be123c; }
-
-        .laman-biru {
-            background: #eff6ff;
-            border-color: #3b82f6;
-            border-left: 6px solid #1d4ed8;
-        }
-        .laman-biru h4 { color: #1e3a8a; }
 
         .btn-popup {
             display: inline-block;
@@ -187,7 +233,10 @@
         .btn-merah { background: #e11d48; }
         .btn-ungu { background: #4f46e5; }
         .btn-biru-tua { background: #1e3a8a; }
-        .btn-hijau-muda { background: #16a34a; }
+        .btn-hijau-muda {
+            background-color: #22c55e;
+            color: #052e16;
+        }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
@@ -305,24 +354,24 @@
 <body>
 <div class="container" id="atas">
 
-    <!-- POSTER & 6 TOMBOL PENCARI LAMAN SESUAI WARNA RUMAH LAMAN -->
     <div class="card">
         <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
         <div class="content">
-            <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
+            <div class="logo-ring">
+                <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
+            </div>
             <h1>SAHABAT GEROTUPEDS</h1>
             <div class="kepanjangan">Satu Aplikasi Hadirkan Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
-            <a href="#beranda" class="menu-btn nav-biru">🏠 Beranda &amp; Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn nav-hijau">📚 Panduan Pendampingan Belajar di Rumah</a>
-            <a href="#akademik" class="menu-btn nav-kuning">📅 Informasi Akademik &amp; Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn nav-merah">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
-            <a href="#galeri" class="menu-btn nav-biru-muda">📸 Galeri Praktik Baik dan Dokumentasi</a>
-            <a href="#kontak" class="menu-btn nav-hijau-tua">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
+            <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
+            <a href="#panduan" class="menu-btn nav-panduan-hijau-muda">📚 Panduan Pendampingan Belajar di Rumah</a>
+            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
+            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</a>
+            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
+            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
-    <!-- BERANDA & SINERGI 3 PILAR (BIRU) -->
     <div class="hero-box" id="beranda">
         <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
         <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
@@ -332,7 +381,6 @@
         <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
     </div>
 
-    <!-- KEPALA SEKOLAH (DENGAN ANIMASI FOTO) -->
     <div class="sambutan-bg-box">
         <div class="sambutan-bg-layer">
             <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
@@ -345,10 +393,9 @@
         </div>
     </div>
 
-    <!-- LAYANAN UTAMA PER LAMAN WARNA -->
     <div class="box">
-        <!-- LAMAN HIJAU: PANDUAN -->
-        <div class="item laman-hijau" id="panduan">
+        <!-- RUMAH LAMAN PENDAMPINGAN BELAJAR DI RUMAH: HIJAU MUDA -->
+        <div class="item rumah-hijau-muda" id="panduan">
             <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
             <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
             <button type="button" class="btn-popup btn-hijau-muda" onclick="bukaDialog('dlgSaku')">📖 Buka Buku Saku</button>
@@ -356,15 +403,13 @@
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <!-- LAMAN KUNING: INFORMASI AKADEMIK -->
-        <div class="item laman-kuning" id="akademik">
+        <div class="item" id="akademik">
             <h4>📅 Informasi Akademik &amp; Agenda Sekolah</h4>
             <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <!-- LAMAN MERAH: RUANG ASPIRASI, KONSULTASI & LAPORAN -->
-        <div class="item laman-merah" id="aspirasi">
+        <div class="item" id="aspirasi">
             <h4>🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</h4>
             <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
             <button type="button" class="btn-popup btn-merah" onclick="bukaDialog('dlgAspirasi')">✉️ Kotak Aspirasi</button>
@@ -374,15 +419,13 @@
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
-        <!-- LAMAN BIRU: GALERI -->
-        <div class="item laman-biru" id="galeri">
+        <div class="item" id="galeri">
             <h4>📸 Galeri Praktik Baik dan Dokumentasi</h4>
             <p>Rekam jejak capaian prestasi akademik, non-akademik, ekstrakurikuler, dan pembiasaan karakter siswa SMPN 4 Binjai.</p>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
     </div>
 
-    <!-- KONTAK & FOOTER -->
     <div class="footer-box" id="kontak">
         <h3>SAHABAT - GEROTUPEDS</h3>
         <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
