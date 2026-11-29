@@ -3,81 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GEROTUPEDS - SMP Negeri 4 Binjai</title>
-    <meta name="application-name" content="GEROTUPEDS">
+    <title>SAHABAT GEROTUPEDS - SMP Negeri 4 Kota Binjai</title>
+    <meta name="application-name" content="SAHABAT GEROTUPEDS">
     <meta name="apple-mobile-web-app-title" content="GEROTUPEDS">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1e3a8a">
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/jpeg" href="logo.png.jpeg">
+    <link rel="apple-touch-icon" href="logo.png.jpeg">
 
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            background-image: url('bg.jpg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             margin: 0;
             padding: 30px 15px;
             display: flex;
             justify-content: center;
+            align-items: center;
             min-height: 100vh;
         }
         .card {
-            background: white;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             max-width: 450px;
             width: 100%;
-            border-radius: 16px;
-            padding: 30px 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-radius: 18px;
+            padding: 28px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
             text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.7);
         }
         .logo-img {
-            width: 95px;
-            height: 95px;
-            object-fit: contain;
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 50%;
             margin: 0 auto 12px;
             display: block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
         }
         h1 { 
-            font-size: 24px; 
+            font-size: 22px; 
             color: #1e3a8a; 
             margin: 0 0 4px 0; 
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+        }
+        .kepanjangan {
+            font-size: 12px;
+            font-weight: 600;
+            color: #16a34a;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
         }
         .subtitle {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
-            color: #0284c7;
-            margin: 0 0 10px 0;
+            color: #ea580c;
+            margin: 0 0 18px 0;
         }
-        p { font-size: 13px; color: #555; margin-bottom: 25px; }
         .menu-btn {
             display: block;
             background-color: #1d4ed8;
             color: white;
             text-decoration: none;
             padding: 14px;
-            margin: 12px 0;
+            margin: 11px 0;
             border-radius: 10px;
             font-weight: 600;
             font-size: 15px;
             transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         .menu-btn:hover { background-color: #1e40af; transform: translateY(-2px); }
         .btn-secondary { background-color: #0284c7; }
         .btn-wa { background-color: #16a34a; }
         .btn-wa:hover { background-color: #15803d; }
-        .footer { margin-top: 25px; font-size: 12px; color: #888; }
+        .footer { margin-top: 22px; font-size: 11px; color: #334155; font-weight: 500; }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <img src="logo.png" alt="Logo SMPN 4 Binjai" class="logo-img">
+        <img src="logo.png.jpeg" alt="Logo SAHABAT GEROTUPEDS" class="logo-img">
         
-        <h1>GEROTUPEDS</h1>
-        <div class="subtitle">SMP NEGERI 4 BINJAI</div>
-        <p>Portal Informasi & Layanan Digital Siswa, Guru & Orang Tua</p>
+        <h1>SAHABAT GEROTUPEDS</h1>
+        <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
+        <div class="subtitle">SMP NEGERI 4 KOTA BINJAI</div>
 
         <a href="#" class="menu-btn">📢 Pengumuman & Kalender Akademik</a>
         <a href="#" class="menu-btn btn-secondary">📚 Portal Belajar & Jadwal Ujian</a>
@@ -86,7 +102,7 @@
         <a href="https://wa.me" class="menu-btn btn-wa">💬 Hubungi Tata Usaha (WhatsApp)</a>
 
         <div class="footer">
-            GEROTUPEDS • SMP Negeri 4 Binjai, Sumatera Utara
+            Jl. Bejomuna Kancil Mas No. 66, Timbang Langkat, Binjai 20732
         </div>
     </div>
 
