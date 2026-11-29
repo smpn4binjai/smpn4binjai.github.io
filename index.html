@@ -128,122 +128,168 @@
             animation: mengambang 3s ease-in-out infinite;
         }
 
-        .item {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 12px;
-            text-align: left;
-        }
+        .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: left; }
         .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
         .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+        .btn-popup {
+            display: inline-block;
+            border: none;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        .btn-merah { background: #e11d48; }
+        .btn-ungu { background: #4f46e5; }
+        .btn-biru-tua { background: #1e3a8a; }
+        .btn-hijau-muda { background: #059669; }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
 
-        /* TAB & FORM LANGSUNG DI HALAMAN */
-        .tab-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-        .tab-btn {
-            padding: 9px 6px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #334155;
-            font-size: 11.5px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-        }
-        .tab-btn.active.biru { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-        .tab-btn.ungu { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-        .tab-btn.merah { background: #e11d48; color: #fff; border-color: #e11d48; }
-
-        .form-panel {
+        /* POPUP MODAL PERSIS CONTOH */
+        .modal-overlay {
             display: none;
-            background: #f8fafc;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(2px);
+            z-index: 99999;
+            padding: 18px;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        .modal-overlay.aktif {
+            display: flex;
+        }
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 410px;
+            border-radius: 26px;
+            padding: 24px 22px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            position: relative;
+            text-align: left;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .modal-heading {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.25;
+        }
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .field-group {
+            margin-bottom: 15px;
+        }
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 7px;
+        }
+        .field-input, .field-select, .field-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #111827;
+            background: #ffffff;
+        }
+        .field-input::placeholder, .field-textarea::placeholder {
+            color: #9ca3af;
+        }
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .field-textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+        .btn-kirim {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .btn-kirim-merah { background: #e11d48; }
+        .btn-kirim-ungu { background: #4f46e5; }
+        .btn-kirim-biru { background: #1e3a8a; }
+
+        .bk-info {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 13px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .saku-item {
             border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 14px;
-            margin-top: 8px;
-        }
-        .form-panel.active { display: block; }
-        .form-panel h5 {
-            margin: 0 0 10px;
-            font-size: 15px;
-            color: #0f172a;
-        }
-        .info-note {
-            background: #eef2ff;
-            color: #3730a3;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 12px;
-            line-height: 1.45;
-            margin-bottom: 12px;
-        }
-        .saku-box {
-            margin-top: 10px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 12px;
-        }
-        .saku-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 11px 12px;
-            margin-bottom: 8px;
+            margin-bottom: 11px;
             background: #ffffff;
         }
-        .saku-card.highlight {
+        .saku-item.utama {
             background: #ecfdf5;
             border-color: #a7f3d0;
         }
-        .saku-card h5 { margin: 0 0 3px; font-size: 13px; color: #0f172a; }
-        .saku-card p { margin: 0; font-size: 12px; color: #475569; line-height: 1.4; }
-
-        .form-group { margin-bottom: 11px; }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        .saku-item h5 {
+            margin: 0 0 5px;
+            font-size: 14px;
+            color: #111827;
         }
-        label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 4px;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 10px 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-family: inherit;
+        .saku-item p {
+            margin: 0;
             font-size: 13px;
-            color: #0f172a;
-            background: #fff;
+            color: #4b5563;
+            line-height: 1.45;
         }
-        textarea { min-height: 78px; resize: vertical; }
-        .submit-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .submit-navy { background: #1e3a8a; }
-        .submit-purple { background: #4f46e5; }
-        .submit-rose { background: #e11d48; }
     </style>
 </head>
 <body>
@@ -258,9 +304,9 @@
             <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
             <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
+            <button type="button" class="menu-btn btn-secondary" onclick="openPopup('popupSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
             <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi & Laporan</a>
+            <button type="button" class="menu-btn" onclick="openPopup('popupAspirasi')">🗣️ Ruang Aspirasi, Konsultasi & Laporan</button>
             <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
             <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
@@ -294,22 +340,8 @@
         <div class="item" id="panduan">
             <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
             <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
-
-            <div class="saku-box">
-                <div class="saku-card highlight">
-                    <h5>1. Jam Masuk & Kedisiplinan</h5>
-                    <p>Siswa hadir di sekolah paling lambat pukul 07.25 WIB dengan seragam rapi sesuai ketentuan hari.</p>
-                </div>
-                <div class="saku-card">
-                    <h5>2. Pendampingan Belajar di Rumah</h5>
-                    <p>Luangkan waktu 15–30 menit setiap malam untuk menanyakan pengalaman belajar anak di sekolah.</p>
-                </div>
-                <div class="saku-card">
-                    <h5>3. Sekolah Ramah Anak & Anti-Perundungan</h5>
-                    <p>Segera komunikasikan dengan Wali Kelas atau Guru BK jika menemukan perubahan perilaku pada anak.</p>
-                </div>
-            </div>
-
+            <button type="button" class="btn-popup btn-hijau-muda" onclick="openPopup('popupSaku')">📖 Buka Buku Saku</button>
+            <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
@@ -322,109 +354,10 @@
         <div class="item" id="aspirasi">
             <h4>🗣️ Ruang Aspirasi, Konsultasi & Laporan</h4>
             <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
-
-            <div class="tab-bar">
-                <button type="button" id="tab-izin" class="tab-btn active biru" onclick="pilihForm('izin')">📝 Lapor Izin</button>
-                <button type="button" id="tab-bk" class="tab-btn" onclick="pilihForm('bk')">🤝 Konseling BK</button>
-                <button type="button" id="tab-aspirasi" class="tab-btn" onclick="pilihForm('aspirasi')">💡 Aspirasi</button>
-            </div>
-
-            <!-- FORM 1: LAPOR KEHADIRAN & IZIN SISWA -->
-            <div id="panel-izin" class="form-panel active">
-                <h5>Lapor Kehadiran & Izin Siswa</h5>
-                <form onsubmit="kirimKeWA(event, 'izin')">
-                    <div class="form-group">
-                        <label>Nama Lengkap Siswa</label>
-                        <input type="text" id="izinNama" placeholder="Contoh: Ahmad Fadli" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Kelas</label>
-                            <select id="izinKelas" required>
-                                <option value="" disabled selected>Pilih Kelas</option>
-                                <option value="Kelas VII">Kelas VII</option>
-                                <option value="Kelas VIII">Kelas VIII</option>
-                                <option value="Kelas IX">Kelas IX</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Keterangan</label>
-                            <select id="izinKet">
-                                <option value="Sakit">Sakit</option>
-                                <option value="Izin Keperluan Keluarga">Izin Keperluan Keluarga</option>
-                                <option value="Terlambat">Terlambat</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Nama Orang Tua / Wali & No. WhatsApp</label>
-                        <input type="text" id="izinWali" placeholder="Contoh: Ibu Siti (0812-xxxx-xxxx)" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Alasan Singkat</label>
-                        <textarea id="izinAlasan" placeholder="Tuliskan keterangan kondisi siswa..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn submit-navy">Kirim Laporan Kehadiran</button>
-                </form>
-            </div>
-
-            <!-- FORM 2: BUAT JANJI KONSELING BK -->
-            <div id="panel-bk" class="form-panel">
-                <h5>Buat Janji Konseling BK</h5>
-                <div class="info-note">
-                    Layanan Bimbingan Konseling SMP Negeri 4 Kota Binjai menjamin kerahasiaan dan kenyamanan komunikasi antara orang tua dan guru BK.
-                </div>
-                <form onsubmit="kirimKeWA(event, 'bk')">
-                    <div class="form-group">
-                        <label>Nama Orang Tua / Wali</label>
-                        <input type="text" id="bkWali" placeholder="Masukkan nama lengkap Anda" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Nama & Kelas Siswa</label>
-                            <input type="text" id="bkSiswa" placeholder="Contoh: Rina / VIII-1" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Metode Konsultasi</label>
-                            <select id="bkMetode">
-                                <option value="Tatap Muka di Sekolah">Tatap Muka di Sekolah</option>
-                                <option value="Telepon / WhatsApp">Telepon / WhatsApp</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Topik Diskusi</label>
-                        <textarea id="bkTopik" placeholder="Contoh: Konsultasi motivasi belajar atau penyesuaian pergaulan siswa..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn submit-purple">Ajukan Jadwal Konseling</button>
-                </form>
-            </div>
-
-            <!-- FORM 3: KOTAK ASPIRASI & MASUKAN ORANG TUA -->
-            <div id="panel-aspirasi" class="form-panel">
-                <h5>Kotak Aspirasi & Masukan Orang Tua</h5>
-                <form onsubmit="kirimKeWA(event, 'aspirasi')">
-                    <div class="form-group">
-                        <label>Nama Pengirim (Boleh Inisial)</label>
-                        <input type="text" id="aspNama" placeholder="Contoh: Orang Tua Siswa Kelas VII" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Kategori Masukan</label>
-                        <select id="aspKategori">
-                            <option value="Saran Pembelajaran & Akademik">Saran Pembelajaran & Akademik</option>
-                            <option value="Fasilitas & Lingkungan Sekolah">Fasilitas & Lingkungan Sekolah</option>
-                            <option value="Kedisiplinan & Karakter Siswa">Kedisiplinan & Karakter Siswa</option>
-                            <option value="Lainnya">Lainnya</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Isi Aspirasi / Usulan</label>
-                        <textarea id="aspIsi" placeholder="Tuliskan saran atau masukan membangun Anda di sini..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn submit-rose">Kirim Aspirasi</button>
-                </form>
-            </div>
-
+            <button type="button" class="btn-popup btn-merah" onclick="openPopup('popupAspirasi')">✉️ Kotak Aspirasi</button>
+            <button type="button" class="btn-popup btn-ungu" onclick="openPopup('popupBK')">🤝 Janji Konseling BK</button>
+            <button type="button" class="btn-popup btn-biru-tua" onclick="openPopup('popupIzin')">📝 Lapor Kehadiran & Izin</button>
+            <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
@@ -446,52 +379,19 @@
             <a href="https://wa.me/6281200000000" target="_blank" style="display:inline-block; background:#16a34a; color:white; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:700;">💬 Hubungi WhatsApp Layanan</a>
             <a href="#atas" class="top-link" style="margin-left:6px;">⬆ Ke Atas</a>
         </div>
-        <div style="margin-top:12px; font-size:11px; color:#94a3b8;">Versi Form Langsung v3 • Siap GitHub Pages</div>
     </div>
 </div>
 
-<script>
-    const NOMOR_WA_SEKOLAH = "6281200000000";
+<!-- POPUP 1: KOTAK ASPIRASI & MASUKAN ORANG TUA -->
+<div class="modal-overlay" id="popupAspirasi" onclick="closeOnBackdrop(event, 'popupAspirasi')">
+    <div class="modal-box">
+        <div class="modal-top">
+            <h3 class="modal-heading">Kotak Aspirasi &amp; Masukan<br>Orang Tua</h3>
+            <button type="button" class="modal-close" onclick="closePopup('popupAspirasi')">&times;</button>
+        </div>
 
-    function pilihForm(jenis) {
-        document.querySelectorAll(".form-panel").forEach(p => p.classList.remove("active"));
-        document.querySelectorAll(".tab-btn").forEach(b => b.className = "tab-btn");
-
-        document.getElementById("panel-" + jenis).classList.add("active");
-        const btn = document.getElementById("tab-" + jenis);
-        if (jenis === "izin") btn.classList.add("active", "biru");
-        if (jenis === "bk") btn.classList.add("active", "ungu");
-        if (jenis === "aspirasi") btn.classList.add("active", "merah");
-    }
-
-    function kirimKeWA(event, jenis) {
-        event.preventDefault();
-        let pesan = "";
-
-        if (jenis === "izin") {
-            const nama = document.getElementById("izinNama").value;
-            const kelas = document.getElementById("izinKelas").value;
-            const ket = document.getElementById("izinKet").value;
-            const wali = document.getElementById("izinWali").value;
-            const alasan = document.getElementById("izinAlasan").value;
-            pesan = `*LAPORAN KEHADIRAN & IZIN SISWA - SAHABAT GEROTUPEDS*\nNama Siswa: ${nama}\nKelas: ${kelas}\nKeterangan: ${ket}\nWali & WA: ${wali}\nAlasan: ${alasan}`;
-        } else if (jenis === "bk") {
-            const wali = document.getElementById("bkWali").value;
-            const siswa = document.getElementById("bkSiswa").value;
-            const metode = document.getElementById("bkMetode").value;
-            const topik = document.getElementById("bkTopik").value;
-            pesan = `*PENGAJUAN KONSELING BK - SAHABAT GEROTUPEDS*\nOrang Tua/Wali: ${wali}\nNama & Kelas Siswa: ${siswa}\nMetode: ${metode}\nTopik: ${topik}`;
-        } else if (jenis === "aspirasi") {
-            const nama = document.getElementById("aspNama").value;
-            const kategori = document.getElementById("aspKategori").value;
-            const isi = document.getElementById("aspIsi").value;
-            pesan = `*ASPIRASI ORANG TUA - SAHABAT GEROTUPEDS*\nNama: ${nama}\nKategori: ${kategori}\nIsi: ${isi}`;
-        }
-
-        event.target.reset();
-        const urlWA = `https://wa.me/${NOMOR_WA_SEKOLAH}?text=${encodeURIComponent(pesan)}`;
-        window.open(urlWA, "_blank");
-    }
-</script>
-</body>
-</html>
+        <form onsubmit="submitFormWA(event, 'aspirasi')">
+            <div class="field-group">
+                <label class="field-label">Nama Pengirim (Boleh Inisial)</label>
+                <input type="text" id="fAspNama" class="field-input" placeholder="Contoh: Orang Tua Siswa Kelas VII" required>
+            </div>
