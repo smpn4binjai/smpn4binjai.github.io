@@ -51,6 +51,9 @@
             border-radius: 10px;
             font-weight: 600;
             font-size: 14px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
         }
         .btn-secondary { background: #0284c7; }
         .btn-wa { background: #16a34a; }
@@ -127,90 +130,42 @@
 
         .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: left; }
         .item h4 { margin: 0 0 5px; font-size: 14.5px; color: #1e3a8a; }
-        .item p { margin: 0 0 8px; font-size: 12.5px; color: #475569; }
+        .item p { margin: 0 0 10px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+        .action-btn {
+            display: inline-block;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+        .action-btn.green { background: #16a34a; }
+        .action-btn.purple { background: #4f46e5; }
+        .action-btn.rose { background: #e11d48; }
         .top-link { display: inline-block; background: #e2e8f0; color: #1e3a8a; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700; margin-top: 8px; }
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
-    </style>
-</head>
-<body>
-<div class="container" id="atas">
 
-    <!-- POSTER & 6 TOMBOL UTAMA -->
-    <div class="card">
-        <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
-        <div class="content">
-            <img src="logo-baru.jpg.jpeg.jpeg" class="logo-img" alt="Logo SAHABAT GEROTUPEDS">
-            <h1>SAHABAT GEROTUPEDS</h1>
-            <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
-
-            <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
-            <a href="#panduan" class="menu-btn btn-secondary">📚 Panduan Pendampingan Belajar di Rumah</a>
-            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
-            <a href="#aspirasi" class="menu-btn">🗣️ Ruang Aspirasi, Konsultasi & Laporan</a>
-            <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
-            <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
-        </div>
-    </div>
-
-    <!-- BERANDA & SINERGI 3 PILAR -->
-    <div class="hero-box" id="beranda">
-        <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
-        <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
-        <div class="pilar"><h4>💬 Komunikasi Dua Arah</h4><p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p></div>
-        <div class="pilar"><h4>📈 Pemantauan Kehadiran & Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
-        <div class="pilar"><h4>🤝 Gerakan Orang Tua Peduli</h4><p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p></div>
-        <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
-    </div>
-
-    <!-- KEPALA SEKOLAH (DENGAN ANIMASI FOTO) -->
-    <div class="sambutan-bg-box">
-        <div class="sambutan-bg-layer">
-            <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
-            <div class="sambutan-bg-overlay"></div>
-        </div>
-        <div class="sambutan-content">
-            <img src="kepsek.jpg.jpeg" class="foto-kepsek-anim" alt="Kepala SMP Negeri 4 Kota Binjai">
-            <h3 style="margin:0 0 10px; color:#fde047; font-size:15.5px;">Kepala SMP Negeri 4 Kota Binjai</h3>
-            <p style="font-size:12.5px; line-height:1.6; margin:0; color:#f1f5f9;"><i>"Keberhasilan Pendidikan Berawal dari Hangatnya Kemitraan Rumah dan Sekolah"</i> — Melalui layanan digital <b>SAHABAT GEROTUPEDS</b>, SMP Negeri 4 Kota Binjai berkomitmen menghadirkan jembatan komunikasi yang terbuka, cepat, dan ramah bagi seluruh orang tua/wali murid.</p>
-        </div>
-    </div>
-
-    <!-- LAYANAN UTAMA -->
-    <div class="box">
-        <div class="item" id="panduan">
-            <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
-            <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
-            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
-        </div>
-
-        <div class="item" id="akademik">
-            <h4>📅 Informasi Akademik & Agenda Sekolah</h4>
-            <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
-            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
-        </div>
-
-        <div class="item" id="aspirasi">
-            <h4>🗣️ Ruang Aspirasi, Konsultasi & Laporan</h4>
-            <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
-            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
-        </div>
-
-        <div class="item" id="galeri">
-            <h4>📸 Galeri Praktik Baik dan Dokumentasi</h4>
-            <p>Rekam jejak capaian prestasi akademik, non-akademik, ekstrakurikuler, dan pembiasaan karakter siswa SMPN 4 Binjai.</p>
-            <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
-        </div>
-    </div>
-
-    <!-- KONTAK & FOOTER -->
-    <div class="footer-box" id="kontak">
-        <h3>SAHABAT - GEROTUPEDS</h3>
-        <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
-        <div>📍 Jl. Bejomuna Kancil Mas No. 66, Timbang Langkat, Binjai 20732</div>
-        <div>✉️ info@smpn4binjai.sch.id</div>
-        <div>🕒 Senin – Sabtu, 07.30 – 14.00 WIB</div>
-        <div style="margin-top:12px;">
-            <a href="https://wa.me" style="display:inline-block; background:#16a34a; color:white; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:700;">💬 Hubungi WhatsApp Layanan</a>
-            <a href="#atas" class="top-link" style="margin-left:6px;">⬆ Ke Atas</a>
-        </div>
+        /* MODAL POPUP & FORM */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 999;
+            padding: 18px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius
