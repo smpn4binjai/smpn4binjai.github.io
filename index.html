@@ -77,7 +77,6 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.06);
         }
 
-        /* SAMBUTAN KEPALA SEKOLAH DENGAN ANIMASI FOTO */
         @keyframes mengambang {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
@@ -135,7 +134,7 @@
             display: inline-block;
             border: none;
             color: #ffffff;
-            padding: 8px 12px;
+            padding: 9px 13px;
             border-radius: 9px;
             font-size: 12px;
             font-weight: 700;
@@ -151,21 +150,17 @@
         .footer-box { background: #0f172a; color: #cbd5e1; padding: 22px 18px; border-radius: 18px; font-size: 12px; line-height: 1.6; }
         .footer-box h3 { color: white; margin: 0 0 6px; font-size: 16px; }
 
-        /* POPUP MODAL PERSIS CONTOH */
+        /* POPUP MODAL */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(2px);
-            z-index: 99999;
+            background: rgba(15, 23, 42, 0.62);
+            z-index: 999999;
             padding: 18px;
             align-items: center;
             justify-content: center;
             overflow-y: auto;
-        }
-        .modal-overlay.aktif {
-            display: flex;
         }
         .modal-box {
             background: #ffffff;
@@ -208,9 +203,7 @@
             align-items: center;
             justify-content: center;
         }
-        .field-group {
-            margin-bottom: 15px;
-        }
+        .field-group { margin-bottom: 15px; }
         .field-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -233,17 +226,7 @@
             color: #111827;
             background: #ffffff;
         }
-        .field-input::placeholder, .field-textarea::placeholder {
-            color: #9ca3af;
-        }
-        .field-input:focus, .field-select:focus, .field-textarea:focus {
-            outline: none;
-            border-color: #2563eb;
-        }
-        .field-textarea {
-            min-height: 110px;
-            resize: vertical;
-        }
+        .field-textarea { min-height: 110px; resize: vertical; }
         .btn-kirim {
             width: 100%;
             padding: 14px;
@@ -258,7 +241,6 @@
         .btn-kirim-merah { background: #e11d48; }
         .btn-kirim-ungu { background: #4f46e5; }
         .btn-kirim-biru { background: #1e3a8a; }
-
         .bk-info {
             background: #eef2ff;
             color: #3730a3;
@@ -279,23 +261,13 @@
             background: #ecfdf5;
             border-color: #a7f3d0;
         }
-        .saku-item h5 {
-            margin: 0 0 5px;
-            font-size: 14px;
-            color: #111827;
-        }
-        .saku-item p {
-            margin: 0;
-            font-size: 13px;
-            color: #4b5563;
-            line-height: 1.45;
-        }
+        .saku-item h5 { margin: 0 0 5px; font-size: 14px; color: #111827; }
+        .saku-item p { margin: 0; font-size: 13px; color: #4b5563; line-height: 1.45; }
     </style>
 </head>
 <body>
 <div class="container" id="atas">
 
-    <!-- POSTER & 6 TOMBOL UTAMA -->
     <div class="card">
         <img src="bg.jpg.jpeg" class="banner-poster" alt="Poster SMP Negeri 4 Binjai">
         <div class="content">
@@ -303,26 +275,24 @@
             <h1>SAHABAT GEROTUPEDS</h1>
             <div class="kepanjangan">Satu Aplikasi Menuju Kemitraan Pembelajaran Terpadu<br>Gerakan Orang Tua Peduli Sekolah</div>
 
-            <a href="#beranda" class="menu-btn">🏠 Beranda & Panduan Kemitraan</a>
-            <button type="button" class="menu-btn btn-secondary" onclick="openPopup('popupSaku')">📚 Panduan Pendampingan Belajar di Rumah</button>
-            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik & Agenda Sekolah</a>
-            <button type="button" class="menu-btn" onclick="openPopup('popupAspirasi')">🗣️ Ruang Aspirasi, Konsultasi & Laporan</button>
+            <a href="#beranda" class="menu-btn">🏠 Beranda &amp; Panduan Kemitraan</a>
+            <button type="button" class="menu-btn btn-secondary" data-open="popupSaku">📚 Panduan Pendampingan Belajar di Rumah</button>
+            <a href="#akademik" class="menu-btn btn-secondary">📅 Informasi Akademik &amp; Agenda Sekolah</a>
+            <button type="button" class="menu-btn" data-open="popupAspirasi">🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</button>
             <a href="#galeri" class="menu-btn btn-secondary">📸 Galeri Praktik Baik dan Dokumentasi</a>
             <a href="#kontak" class="menu-btn btn-wa">💬 Pusat Bantuan (FAQ) / Layanan dan Kontak</a>
         </div>
     </div>
 
-    <!-- BERANDA & SINERGI 3 PILAR -->
     <div class="hero-box" id="beranda">
         <h2>Program Kemitraan Resmi SMPN 4 Binjai</h2>
         <p>Wadah kolaborasi digital yang menyatukan langkah guru dan orang tua dalam mendampingi tumbuh kembang akademik, karakter, serta prestasi peserta didik secara transparan dan humanis.</p>
         <div class="pilar"><h4>💬 Komunikasi Dua Arah</h4><p>Koordinasi cepat antara wali kelas, guru BK, dan orang tua.</p></div>
-        <div class="pilar"><h4>📈 Pemantauan Kehadiran & Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
+        <div class="pilar"><h4>📈 Pemantauan Kehadiran &amp; Belajar</h4><p>Informasi izin siswa dan agenda pembelajaran lebih tertib.</p></div>
         <div class="pilar"><h4>🤝 Gerakan Orang Tua Peduli</h4><p>Partisipasi aktif wali murid dalam mendukung budaya positif sekolah.</p></div>
         <a href="#atas" class="top-link">⬆ Kembali ke Menu Utama</a>
     </div>
 
-    <!-- KEPALA SEKOLAH (DENGAN ANIMASI FOTO) -->
     <div class="sambutan-bg-box">
         <div class="sambutan-bg-layer">
             <img src="kepsek.jpg.jpeg" class="sambutan-bg-foto" alt="">
@@ -335,28 +305,27 @@
         </div>
     </div>
 
-    <!-- LAYANAN UTAMA -->
     <div class="box">
         <div class="item" id="panduan">
             <h4>📚 Panduan Pendampingan Belajar di Rumah</h4>
             <p>Buku Saku Orang Tua berisi tata tertib sekolah, tips pendampingan belajar di rumah, serta program literasi dan anti-perundungan.</p>
-            <button type="button" class="btn-popup btn-hijau-muda" onclick="openPopup('popupSaku')">📖 Buka Buku Saku</button>
+            <button type="button" class="btn-popup btn-hijau-muda" data-open="popupSaku">📖 Buka Buku Saku</button>
             <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
         <div class="item" id="akademik">
-            <h4>📅 Informasi Akademik & Agenda Sekolah</h4>
+            <h4>📅 Informasi Akademik &amp; Agenda Sekolah</h4>
             <p>Jadwal pertemuan wali murid, rapat komite, pengambilan rapor, sosialisasi GEROTUPEDS, serta kelas parenting.</p>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
 
         <div class="item" id="aspirasi">
-            <h4>🗣️ Ruang Aspirasi, Konsultasi & Laporan</h4>
+            <h4>🗣️ Ruang Aspirasi, Konsultasi &amp; Laporan</h4>
             <p>Formulir digital untuk melaporkan izin kehadiran siswa, membuat janji konseling BK, serta menyampaikan aspirasi dan masukan.</p>
-            <button type="button" class="btn-popup btn-merah" onclick="openPopup('popupAspirasi')">✉️ Kotak Aspirasi</button>
-            <button type="button" class="btn-popup btn-ungu" onclick="openPopup('popupBK')">🤝 Janji Konseling BK</button>
-            <button type="button" class="btn-popup btn-biru-tua" onclick="openPopup('popupIzin')">📝 Lapor Kehadiran & Izin</button>
+            <button type="button" class="btn-popup btn-merah" data-open="popupAspirasi">✉️ Kotak Aspirasi</button>
+            <button type="button" class="btn-popup btn-ungu" data-open="popupBK">🤝 Janji Konseling BK</button>
+            <button type="button" class="btn-popup btn-biru-tua" data-open="popupIzin">📝 Lapor Kehadiran &amp; Izin</button>
             <br>
             <a href="#atas" class="top-link">⬆ Kembali ke Atas</a>
         </div>
@@ -368,7 +337,6 @@
         </div>
     </div>
 
-    <!-- KONTAK & FOOTER -->
     <div class="footer-box" id="kontak">
         <h3>SAHABAT - GEROTUPEDS</h3>
         <p style="margin:0 0 10px;">SMP Negeri 4 Kota Binjai • Sumatera Utara</p>
@@ -382,16 +350,50 @@
     </div>
 </div>
 
-<!-- POPUP 1: KOTAK ASPIRASI & MASUKAN ORANG TUA -->
-<div class="modal-overlay" id="popupAspirasi" onclick="closeOnBackdrop(event, 'popupAspirasi')">
+<!-- POPUP 1: KOTAK ASPIRASI -->
+<div class="modal-overlay" id="popupAspirasi">
     <div class="modal-box">
         <div class="modal-top">
             <h3 class="modal-heading">Kotak Aspirasi &amp; Masukan<br>Orang Tua</h3>
-            <button type="button" class="modal-close" onclick="closePopup('popupAspirasi')">&times;</button>
+            <button type="button" class="modal-close" data-close="popupAspirasi">&times;</button>
         </div>
-
-        <form onsubmit="submitFormWA(event, 'aspirasi')">
+        <form id="formAspirasi">
             <div class="field-group">
                 <label class="field-label">Nama Pengirim (Boleh Inisial)</label>
                 <input type="text" id="fAspNama" class="field-input" placeholder="Contoh: Orang Tua Siswa Kelas VII" required>
             </div>
+            <div class="field-group">
+                <label class="field-label">Kategori Masukan</label>
+                <select id="fAspKategori" class="field-select">
+                    <option value="Saran Pembelajaran & Akademik">Saran Pembelajaran &amp; Akademik</option>
+                    <option value="Fasilitas & Lingkungan Sekolah">Fasilitas &amp; Lingkungan Sekolah</option>
+                    <option value="Kedisiplinan & Karakter Siswa">Kedisiplinan &amp; Karakter Siswa</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label class="field-label">Isi Aspirasi / Usulan</label>
+                <textarea id="fAspIsi" class="field-textarea" placeholder="Tuliskan saran atau masukan membangun Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn-kirim btn-kirim-merah">Kirim Aspirasi</button>
+        </form>
+    </div>
+</div>
+
+<!-- POPUP 2: BUKU SAKU -->
+<div class="modal-overlay" id="popupSaku">
+    <div class="modal-box">
+        <div class="modal-top">
+            <h3 class="modal-heading">Buku Saku Orang Tua Peduli<br>Sekolah</h3>
+            <button type="button" class="modal-close" data-close="popupSaku">&times;</button>
+        </div>
+        <div class="saku-item utama">
+            <h5>1. Jam Masuk &amp; Kedisiplinan</h5>
+            <p>Siswa hadir di sekolah paling lambat pukul 07.25 WIB dengan seragam rapi sesuai ketentuan hari.</p>
+        </div>
+        <div class="saku-item">
+            <h5>2. Pendampingan Belajar di Rumah</h5>
+            <p>Luangkan waktu 15–30 menit setiap malam untuk menanyakan pengalaman belajar anak di sekolah.</p>
+        </div>
+        <div class="saku-item">
+            <h5>
